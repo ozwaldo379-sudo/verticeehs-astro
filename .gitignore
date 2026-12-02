@@ -37,3 +37,5 @@ agents/
 graphify-out/
 .claude/
 .gemini/
+
+.env*

@@ -48,7 +48,7 @@ import Layout from '../../layouts/Layout.astro';
         </a>
 
         {/* Card 2: Estudios STPS */}
-        <div class="adn-glass-card p-10 group relative overflow-hidden cursor-pointer" onclick="alert('Funcionalidad en construcción. Se vinculará con Google Drive.')">
+        <a href="#acceso-estudios" class="adn-glass-card p-10 group relative overflow-hidden block">
           <div class="absolute top-0 left-0 w-full h-1 bg-hazard-green opacity-70 group-hover:opacity-100 transition-opacity"></div>
           <div class="absolute inset-0 bg-gradient-to-b from-hazard-green/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
           <div class="relative z-10">
@@ -64,10 +64,10 @@ import Layout from '../../layouts/Layout.astro';
               <svg class="w-5 h-5 ml-2 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
             </div>
           </div>
-        </div>
+        </a>
 
         {/* Card 3: Expediente Legal */}
-        <div class="adn-glass-card p-10 group relative overflow-hidden cursor-pointer" onclick="alert('Funcionalidad en construcción. Se vinculará con Google Drive.')">
+        <div class="adn-glass-card p-10 group relative overflow-hidden cursor-pointer" onclick="alert('El expediente legal estará disponible próximamente.')">
           <div class="absolute top-0 left-0 w-full h-1 bg-amber-gold opacity-70 group-hover:opacity-100 transition-opacity"></div>
           <div class="absolute inset-0 bg-gradient-to-b from-amber-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
           <div class="relative z-10">
@@ -85,6 +85,20 @@ import Layout from '../../layouts/Layout.astro';
           </div>
         </div>
 
+      </div>
+
+      <div id="acceso-estudios" class="adn-glass-card mt-16 p-8 md:p-10 relative overflow-hidden scroll-mt-28">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-hazard-green/10 rounded-full blur-[90px] pointer-events-none"></div>
+        <div class="relative z-10 max-w-xl mx-auto text-center">
+          <span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.35em]">Acceso seguro a estudios</span>
+          <h2 class="text-2xl md:text-3xl font-bold font-heading text-sovereign-white mt-4">Consulta tu expediente Vértice EHS</h2>
+          <p class="text-muted-steel mt-3 text-sm leading-relaxed">Ingresa el código proporcionado por Vértice EHS para consultar y descargar tus estudios publicados.</p>
+          <form method="POST" action="/api/acceso-estudio" class="mt-7 flex flex-col sm:flex-row gap-3">
+            <label class="sr-only" for="codigo-estudio">Código de acceso</label>
+            <input id="codigo-estudio" name="codigo" required maxlength="6" pattern="[A-Za-z0-9]{6}" inputmode="text" placeholder="Código de acceso" autocomplete="off" class="flex-1 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-center sm:text-left text-sovereign-white placeholder:text-muted-steel/60 outline-none focus:border-hazard-green/70 focus:ring-2 focus:ring-hazard-green/20 uppercase tracking-[0.18em]" />
+            <button type="submit" class="btn-primary text-[10px] font-black uppercase tracking-widest px-7 py-3">Ingresar</button>
+          </form>
+        </div>
       </div>
 
       {/* Trust/Value Section */}

@@ -1,10 +1,16 @@
 import type { APIRoute } from 'astro';
 import { sql } from '../../lib/db';
 import { iniciarSesionEmpresa } from '../../lib/session';
+import { solicitudDesdeVertice } from '../../lib/request-security';
 
 export const prerender = false;
 
+// Evita mostrar una pantalla técnica si alguien abre la ruta de la API directamente.
+export const GET: APIRoute = ({ redirect }) => redirect('/clientes', 303);
+
 export const POST: APIRoute = async ({ request, cookies, redirect }) => {
+  if (!solicitudDesdeVertice(request)) return new Response('Solicitud no autorizada', { status: 403 });
+
   const form = await request.formData();
   const codigo = String(form.get('codigo') ?? '').trim().toUpperCase();
 

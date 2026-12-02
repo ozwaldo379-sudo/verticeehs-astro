@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /clientes/cotizaciones/
+Disallow: /clientes/estudios
+Disallow: /api/acceso-estudio

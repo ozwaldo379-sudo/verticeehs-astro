@@ -3,6 +3,8 @@ import Layout from '../../../layouts/Layout.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   const dir = path.join(process.cwd(), 'src/data/cotizaciones');
   

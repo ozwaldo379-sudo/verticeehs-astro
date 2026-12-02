@@ -102,6 +102,44 @@ const fmtFecha = (iso: string | null) =>
         </div>
       ))}
 
+      {empresa.codigo.trim() === 'GD2035' && (
+        <a href="/clientes/estudios" class="adn-glass-card p-7 mb-14 group relative overflow-hidden block">
+          <div class="absolute top-0 left-0 w-full h-1 bg-hazard-green opacity-80"></div>
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 relative z-10">
+            <div><span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.3em]">Estudio destacado</span><h2 class="text-2xl font-bold font-heading text-sovereign-white mt-2 group-hover:text-hazard-green transition-colors">Reporte ejecutivo NOM-010-STPS-2014</h2><p class="text-sm text-muted-steel mt-2">Global Denim · Planta Puebla · Agosto 2026</p></div>
+            <span class="text-hazard-green font-bold">Consultar reporte →</span>
+          </div>
+        </a>
+      )}
+
+      <section class="mt-20 adn-glass-card p-8 md:p-12 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-hazard-green/10 rounded-full blur-[90px] pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="max-w-3xl">
+            <span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.35em]">Continuidad del cumplimiento</span>
+            <h2 class="text-3xl md:text-4xl font-bold font-heading text-sovereign-white mt-4">Opciones sugeridas de seguimiento</h2>
+            <p class="text-muted-steel mt-4 leading-relaxed">El resultado del estudio es el punto de partida. Vértice EHS puede acompañar a tu empresa en la implementación, evidencia y conservación de los controles aplicables.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+            {[
+              ['HDS / SDS', 'Inventario, disponibilidad, actualización y alineación con las sustancias y áreas de uso.'],
+              ['Uso del EPP', 'Selección, entrega, uso correcto y evidencia de implementación y charlas.'],
+              ['Resguardo y limpieza', 'Inspección, limpieza, almacenamiento, cambio y responsables del equipo.'],
+              ['Capacitación', 'Listas de asistencia, evaluaciones, recorridos y seguimiento de hallazgos.'],
+              ['Articulación STPS', 'Revisión de obligaciones relacionadas, según aplique al centro de trabajo.'],
+              ['Revisión periódica', 'Fechas, responsables y criterios de revaluación ante cambios de proceso o exposición.'],
+            ].map(([titulo, texto], i) => (
+              <article class="rounded-2xl border border-white/10 bg-white/[0.035] p-5 hover:border-hazard-green/30 transition-colors">
+                <span class="text-[10px] font-black text-hazard-green tracking-[0.18em]">0{i + 1}</span>
+                <h3 class="font-bold font-heading text-sovereign-white mt-3">{titulo}</h3>
+                <p class="text-sm text-muted-steel leading-relaxed mt-2">{texto}</p>
+              </article>
+            ))}
+          </div>
+          <p class="text-[11px] text-muted-steel/70 leading-relaxed mt-7">Propuesta de acompañamiento sujeta a validación contra las condiciones reales del centro de trabajo, el expediente completo y la normativa vigente aplicable.</p>
+        </div>
+      </section>
+
     </div>
   </section>
 </Layout>

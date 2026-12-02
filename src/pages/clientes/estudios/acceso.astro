@@ -1,0 +1,63 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const error = Astro.url.searchParams.get('error');
+Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0, must-revalidate');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
+---
+
+<Layout
+  title="Acceso al reporte ejecutivo | Vértice EHS"
+  description="Acceso protegido al reporte ejecutivo de Vértice EHS."
+  robots="noindex, nofollow"
+>
+  <section class="min-h-[70vh] py-24 flex items-center relative">
+    <div class="max-w-xl mx-auto w-full px-4 sm:px-6">
+      <div class="adn-glass-card p-7 sm:p-10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-hazard-green to-logo-blue"></div>
+        <div class="relative z-10 text-center">
+          <div class="mx-auto h-16 w-16 rounded-2xl bg-hazard-green/10 text-hazard-green border border-hazard-green/20 flex items-center justify-center mb-7 text-2xl">✓</div>
+          <span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.3em]">Reporte ejecutivo protegido</span>
+          <h1 class="text-3xl sm:text-4xl font-bold font-heading text-sovereign-white mt-4">Acceso a tu estudio</h1>
+          <p class="text-sm sm:text-base text-muted-steel leading-relaxed mt-4">Ingresa el código exclusivo proporcionado por Vértice EHS para consultar tu reporte.</p>
+          {error && <p class="mt-5 rounded-xl border border-alert-orange/30 bg-alert-orange/10 px-4 py-3 text-sm text-orange-200">El código no es válido. Verifícalo e inténtalo nuevamente.</p>}
+          <form id="estudio-access-form" class="mt-7 space-y-4">
+            <label class="sr-only" for="codigo-estudio">Código de acceso</label>
+            <input id="codigo-estudio" name="codigo" required maxlength="6" pattern="[A-Za-z0-9]{6}" inputmode="text" autocomplete="off" placeholder="Código de acceso" class="w-full rounded-full border border-white/10 bg-white/5 px-5 py-4 text-center text-sovereign-white placeholder:text-muted-steel/60 outline-none focus:border-hazard-green/70 focus:ring-2 focus:ring-hazard-green/20 uppercase tracking-[0.2em]" />
+            <p id="estudio-access-error" class="hidden rounded-xl border border-alert-orange/30 bg-alert-orange/10 px-4 py-3 text-sm text-orange-200">El código no es válido. Verifícalo e inténtalo nuevamente.</p>
+            <button type="submit" class="btn-primary w-full text-[10px] font-black uppercase tracking-widest px-7 py-4">Consultar reporte</button>
+          </form>
+          <a href="/clientes" class="inline-block mt-7 text-xs font-bold text-muted-steel hover:text-sovereign-white transition-colors">Volver al portal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('estudio-access-form');
+    const input = document.getElementById('codigo-estudio');
+    const error = document.getElementById('estudio-access-error');
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!(input instanceof HTMLInputElement) || !form) return;
+      error?.classList.add('hidden');
+      const button = form.querySelector('button[type="submit"]');
+      if (button instanceof HTMLButtonElement) { button.disabled = true; button.textContent = 'Validando…'; }
+      try {
+        const response = await fetch('/api/acceso-estudio', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ codigo: input.value }),
+        });
+        const result = await response.json();
+        if (result.ok && result.redirect) window.location.assign(result.redirect);
+        else error?.classList.remove('hidden');
+      } catch {
+        error?.classList.remove('hidden');
+      } finally {
+        if (button instanceof HTMLButtonElement) { button.disabled = false; button.textContent = 'Consultar reporte'; }
+      }
+    });
+  </script>
+</Layout>

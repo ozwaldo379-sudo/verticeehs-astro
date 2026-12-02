@@ -1,0 +1,104 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { estudioEnSesion } from '../../lib/estudio-session';
+
+export const prerender = false;
+
+if (!estudioEnSesion(Astro.cookies)) return Astro.redirect('/clientes/estudios/acceso');
+Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0, must-revalidate');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
+---
+
+<Layout
+  title="Reporte ejecutivo NOM-010 | Global Denim | Vértice EHS"
+  description="Reporte ejecutivo de evaluación de agentes químicos para Global Denim."
+  robots="noindex, nofollow"
+>
+  <section class="py-28 md:py-36 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8 mb-16">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-7">
+            <span class="w-2 h-2 rounded-full animate-pulse bg-hazard-green shadow-[0_0_8px_rgba(46,158,60,0.8)]"></span>
+            <span class="text-[10px] font-black uppercase tracking-[0.18em] text-sovereign-white">Reporte ejecutivo · NOM-010-STPS-2014</span>
+          </div>
+          <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold font-heading leading-[1.02] text-sovereign-white">Evaluación de agentes químicos para <span class="gradient-title">Global Denim</span></h1>
+          <p class="text-lg md:text-xl text-muted-steel leading-relaxed mt-6 max-w-3xl">Una lectura directiva y accionable del estudio analítico realizado por Microanálisis para Planta Puebla, con la trazabilidad necesaria para tomar decisiones y sostener el control.</p>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <span class="text-xs text-sovereign-white border border-white/10 bg-white/5 rounded-xl px-4 py-3"><b class="block text-[9px] text-muted-steel uppercase tracking-widest mb-1">Emisión</b>Agosto 2026</span>
+            <span class="text-xs text-sovereign-white border border-white/10 bg-white/5 rounded-xl px-4 py-3"><b class="block text-[9px] text-muted-steel uppercase tracking-widest mb-1">Fuente analítica</b>Microanálisis · OT 78854</span>
+            <span class="text-xs text-hazard-green border border-hazard-green/20 bg-hazard-green/10 rounded-xl px-4 py-3"><b class="block text-[9px] text-hazard-green/70 uppercase tracking-widest mb-1">Estatus ejecutivo</b>Resultados dentro de límites reportados</span>
+          </div>
+        </div>
+        <div class="flex md:flex-col gap-3 shrink-0">
+          <button type="button" onclick="window.print()" class="btn-primary text-[10px] font-black uppercase tracking-widest px-6 py-3">Imprimir / PDF</button>
+          <a href="/clientes/portal" class="text-center text-[10px] font-black uppercase tracking-widest text-muted-steel hover:text-sovereign-white border border-white/10 rounded-full px-6 py-3 transition-colors">Volver al portal</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        {[
+          ['05', 'Puntos de muestreo', 'incluidos en el expediente analítico'],
+          ['100%', 'Puntos resumidos', 'mostrados como “Cumple”'],
+          ['24 meses', 'Horizonte sugerido', 'para conservar la revisión vigente'],
+        ].map(([numero, titulo, texto]) => (
+          <article class="adn-glass-card p-7 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-hazard-green to-logo-blue opacity-80"></div>
+            <div class="text-3xl font-bold font-heading text-sovereign-white">{numero}</div>
+            <h2 class="text-sm font-bold font-heading text-sovereign-white mt-2">{titulo}</h2>
+            <p class="text-xs text-muted-steel mt-2 leading-relaxed">{texto}.</p>
+          </article>
+        ))}
+      </div>
+
+      <section class="mb-20">
+        <div class="mb-7"><span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.35em]">Resultados principales</span><h2 class="text-3xl md:text-5xl font-bold font-heading text-sovereign-white mt-3">Áreas y concentraciones evaluadas</h2><p class="text-muted-steel mt-4 max-w-2xl leading-relaxed">Valores tomados del reporte de Microanálisis. La interpretación final debe conservarse junto con el expediente original del proveedor.</p></div>
+        <div class="adn-glass-card overflow-x-auto">
+          <table class="w-full min-w-[680px] text-left border-collapse">
+            <thead><tr class="border-b border-white/10"><th class="p-5 text-[10px] text-hazard-green uppercase tracking-widest">Punto / puesto</th><th class="p-5 text-[10px] text-hazard-green uppercase tracking-widest">Resultado</th><th class="p-5 text-[10px] text-hazard-green uppercase tracking-widest">LSC / VLE</th><th class="p-5 text-[10px] text-hazard-green uppercase tracking-widest">Estatus</th></tr></thead>
+            <tbody>
+              {[
+                ['Conera 1 · Operador', '0.0571 mg/m³', '0.1013'],
+                ['Cardado · Oficial de cargas', '0.1237 mg/m³', '0.1235'],
+                ['Conera 3 · Limpiaplumas', '0.0666 mg/m³', '0.1045'],
+                ['Laboratorio Hilatura · Laboratorista', '0.0476 mg/m³', '0.0981'],
+                ['Almacén · Montacarguista', '< 0.0095 mg/m³', '0.0854'],
+              ].map(([punto, resultado, limite]) => <tr class="border-b border-white/5 last:border-0"><td class="p-5 text-sm text-sovereign-white">{punto}</td><td class="p-5 text-sm text-muted-steel">{resultado}</td><td class="p-5 text-sm text-muted-steel">{limite}</td><td class="p-5 text-sm font-bold text-hazard-green">● Cumple</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-muted-steel/70 leading-relaxed mt-4">Nota de lectura: “LSC / VLE” se conserva con la nomenclatura de la ficha ejecutiva. El expediente original del proveedor permanece como fuente analítica independiente.</p>
+      </section>
+
+      <section class="adn-glass-card p-8 md:p-12 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-80 h-80 bg-hazard-green/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="relative z-10">
+          <span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.35em]">Continuidad del cumplimiento</span>
+          <h2 class="text-3xl md:text-5xl font-bold font-heading text-sovereign-white mt-4">Opciones sugeridas de seguimiento</h2>
+          <p class="text-muted-steel mt-5 max-w-3xl leading-relaxed">Aquí entra Vértice EHS: convertir el resultado del estudio en controles implementados, evidencia práctica y una ruta lista para revisión.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+            {[
+              ['01', 'HDS / SDS', 'Inventario, disponibilidad, actualización y alineación con las sustancias y áreas de uso.'],
+              ['02', 'Uso del EPP', 'Selección, entrega, uso correcto y evidencia de implementación y charlas.'],
+              ['03', 'Resguardo y limpieza', 'Inspección, limpieza, almacenamiento, cambio y responsables del equipo.'],
+              ['04', 'Capacitación', 'Listas de asistencia, evaluaciones, recorridos y seguimiento de hallazgos.'],
+              ['05', 'Articulación STPS', 'Revisión de obligaciones relacionadas, según aplique al centro de trabajo.'],
+              ['06', 'Revisión periódica', 'Fechas, responsables y criterios de revaluación ante cambios de proceso o exposición.'],
+            ].map(([numero, titulo, texto]) => <article class="rounded-2xl border border-white/10 bg-white/[0.035] p-5 hover:border-hazard-green/30 transition-colors"><span class="text-[10px] font-black text-hazard-green tracking-[0.18em]">{numero}</span><h3 class="font-bold font-heading text-sovereign-white mt-3">{titulo}</h3><p class="text-sm text-muted-steel leading-relaxed mt-2">{texto}</p></article>)}
+          </div>
+          <p class="text-[11px] text-muted-steel/70 leading-relaxed mt-8">Propuesta de acompañamiento sujeta a validación contra las condiciones reales del centro de trabajo, el expediente completo y la normativa vigente aplicable.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <style>
+    @media print {
+      header, footer, button, a[href="/clientes/portal"] { display: none !important; }
+      main { padding-top: 0 !important; }
+      body { background: white !important; color: #101828 !important; }
+      .adn-glass-card { background: white !important; box-shadow: none !important; border-color: #d0d5dd !important; break-inside: avoid; }
+      h1, h2, h3, p, td, th, span { text-shadow: none !important; }
+    }
+  </style>
+</Layout>

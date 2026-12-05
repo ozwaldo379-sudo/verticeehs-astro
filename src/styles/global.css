@@ -4,6 +4,8 @@
   --color-deep-void: #030508;
   --color-charcoal-surface: #0a0e14;
   --color-hazard-green: #2E9E3C;
+  --color-logo-blue: #1A5CE6;
+  --color-amber-gold: #D4970A;
   --color-alert-orange: #E86650;
   --color-muted-steel: #94A3B8;
   --color-sovereign-white: #F8FAFC;
@@ -46,18 +48,27 @@ h1, h2, h3, h4, h5, h6 {
 /* Glassmorphism Classes & No-Line Rule */
 .adn-glass-card {
   border-radius: 1rem;
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  background: linear-gradient(145deg, rgba(10, 14, 20, 0.8), rgba(3, 5, 8, 0.6));
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-  transform-style: preserve-3d;
-  will-change: transform, box-shadow;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(145deg, rgba(10, 14, 20, 0.84), rgba(3, 5, 8, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .adn-glass-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(46, 158, 60, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.adn-glass-card-interactive {
+  transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.adn-glass-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(46, 158, 60, 0.28);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 16px rgba(46, 158, 60, 0.12);
 }
 
 /* Buttons (Neon Hover) */
@@ -142,7 +153,7 @@ h1, h2, h3, h4, h5, h6 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: gradient-shift 8s ease infinite;
+  animation: gradient-shift 15s ease infinite;
   display: inline-block; /* required for background-clip */
 }
 
@@ -159,7 +170,7 @@ h1, h2, h3, h4, h5, h6 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: gradient-shift 10s ease infinite;
+  animation: gradient-shift 16s ease infinite;
   display: inline-block;
 }
 
@@ -177,8 +188,21 @@ h1, h2, h3, h4, h5, h6 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: gradient-shift 6s linear infinite;
+  animation: gradient-shift 14s linear infinite;
   display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-title,
+  .gradient-title-subtle,
+  .gradient-accent,
+  .adn-animated-border {
+    animation: none !important;
+  }
+  .adn-glass-card-interactive:hover,
+  .btn-primary:hover {
+    transform: none !important;
+  }
 }
 
 /* ============================================================

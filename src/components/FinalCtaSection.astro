@@ -1,0 +1,240 @@
+---
+const waDefault =
+  'https://wa.me/522224596850?text=' +
+  encodeURIComponent(
+    'Hola Vértice EHS, me interesa agendar un levantamiento técnico para revisar el cumplimiento normativo de mi empresa.'
+  );
+---
+
+<section id="contacto" class="py-24 md:py-28 relative bg-deep-void">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <!-- Foco #2 de borde animado en la landing -->
+    <div class="adn-animated-border">
+      <div class="bg-charcoal-surface rounded-2xl p-7 sm:p-10 md:p-14 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Columna izquierda: WhatsApp contextual y respaldo -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-[0.35em] text-hazard-green block mb-3">
+                PUEBLA · TLAXCALA · CENTRO DE MÉXICO
+              </span>
+              <h2 class="text-3xl md:text-4xl font-bold font-heading text-sovereign-white leading-tight">
+                Agenda tu <span class="gradient-accent">levantamiento técnico</span>
+              </h2>
+            </div>
+
+            <p class="text-sm md:text-base text-muted-steel leading-relaxed">
+              En Vértice EHS no cotizamos a ciegas. Evaluamos las condiciones reales de tu planta para diseñar un plan de blindaje conforme a STPS, SEMARNAT y Protección Civil.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <a
+                href={waDefault}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary w-full text-center text-sm md:text-base px-6 py-4 font-bold"
+              >
+                Escribir por WhatsApp · (222) 459 68 50
+              </a>
+
+              <a
+                href="mailto:ventas@verticeehs.com"
+                class="block w-full text-center rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.07] hover:border-hazard-green/40 text-sovereign-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 transition-colors"
+              >
+                Correo directo: ventas@verticeehs.com
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 text-[11px] text-muted-steel/85 space-y-1.5 leading-relaxed">
+              <p>• Protección Civil: Vértice EHS elabora, integra y coordina el PIPC.</p>
+              <p>• Estudios ambientales: reconocimiento cualitativo propio y coordinación con laboratorios acreditados ante EMA cuando se requieren.</p>
+              <p>• Cada razón social requiere su propio expediente, CSH y PIPC.</p>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Formulario Corporativo Corto (Opción A: mailto + copiar + WhatsApp) -->
+          <div class="lg:col-span-7">
+            <div class="adn-glass-card p-6 md:p-8">
+              <div class="mb-6">
+                <h3 class="text-lg font-bold font-heading text-sovereign-white">
+                  Solicitud por correo corporativo
+                </h3>
+                <p class="text-xs text-muted-steel mt-1">
+                  Prepara tu solicitud estructurada para <strong class="text-sovereign-white">ventas@verticeehs.com</strong> (incluye automáticamente tu cálculo o diagnóstico si lo enviaste arriba).
+                </p>
+              </div>
+
+              <form id="contact-corporate-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-company" class="block text-xs font-bold uppercase tracking-wider text-muted-steel mb-2">
+                      Empresa / Razón social *
+                    </label>
+                    <input
+                      id="contact-company"
+                      name="empresa"
+                      type="text"
+                      required
+                      placeholder="Ej. Manufacturas del Centro S.A."
+                      class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-sovereign-white placeholder:text-muted-steel/50 outline-none focus:border-hazard-green focus:ring-2 focus:ring-hazard-green/20"
+                    />
+                  </div>
+                  <div>
+                    <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-muted-steel mb-2">
+                      Nombre y puesto *
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="nombre"
+                      type="text"
+                      required
+                      placeholder="Ej. Ing. Laura Méndez · Gerente EHS"
+                      class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-sovereign-white placeholder:text-muted-steel/50 outline-none focus:border-hazard-green focus:ring-2 focus:ring-hazard-green/20"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-channel" class="block text-xs font-bold uppercase tracking-wider text-muted-steel mb-2">
+                    Correo corporativo o teléfono *
+                  </label>
+                  <input
+                    id="contact-channel"
+                    name="contacto"
+                    type="text"
+                    required
+                    placeholder="nombre@empresa.com / 222 000 0000"
+                    class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-sovereign-white placeholder:text-muted-steel/50 outline-none focus:border-hazard-green focus:ring-2 focus:ring-hazard-green/20"
+                  />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label for="contact-need" class="block text-xs font-bold uppercase tracking-wider text-muted-steel">
+                      Necesidad principal *
+                    </label>
+                    <span id="contact-prefill-badge" class="hidden text-[10px] font-black uppercase tracking-widest text-hazard-green">
+                      Contexto adjuntado ✓
+                    </span>
+                  </div>
+                  <textarea
+                    id="contact-need"
+                    name="necesidad"
+                    rows="4"
+                    required
+                    placeholder="Ej. Levantamiento para PIPC, actualización NOM-030/NOM-019 o reconocimiento de agentes químicos..."
+                    class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-sovereign-white placeholder:text-muted-steel/50 outline-none focus:border-hazard-green focus:ring-2 focus:ring-hazard-green/20 resize-y"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn-primary w-full text-sm font-bold px-6 py-4 cursor-pointer"
+                >
+                  Enviar solicitud a ventas@verticeehs.com
+                </button>
+              </form>
+
+              <!-- Panel de respaldo Opción A (abrir correo / copiar / WhatsApp) -->
+              <div
+                id="contact-fallback-panel"
+                class="hidden mt-5 p-4 rounded-xl border border-hazard-green/35 bg-hazard-green/10 space-y-3"
+              >
+                <p class="text-xs text-sovereign-white leading-relaxed">
+                  Se preparó tu correo para <strong class="text-hazard-green">ventas@verticeehs.com</strong>. Si tu equipo no abrió el cliente de correo automáticamente, puedes copiar el resumen o enviarlo directo por WhatsApp:
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <button
+                    type="button"
+                    id="contact-copy-btn"
+                    class="flex-1 rounded-full border border-white/20 bg-deep-void/60 hover:bg-deep-void text-sovereign-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 transition-colors cursor-pointer"
+                  >
+                    Copiar resumen
+                  </button>
+                  <a
+                    id="contact-wa-fallback"
+                    href={waDefault}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 text-center rounded-full bg-hazard-green hover:bg-[#34b344] text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 transition-colors"
+                  >
+                    Enviar resumen por WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-corporate-form') as HTMLFormElement | null;
+  const companyInput = document.getElementById('contact-company') as HTMLInputElement | null;
+  const nameInput = document.getElementById('contact-name') as HTMLInputElement | null;
+  const channelInput = document.getElementById('contact-channel') as HTMLInputElement | null;
+  const needInput = document.getElementById('contact-need') as HTMLTextAreaElement | null;
+  const prefillBadge = document.getElementById('contact-prefill-badge');
+  const fallbackPanel = document.getElementById('contact-fallback-panel');
+  const copyBtn = document.getElementById('contact-copy-btn');
+  const waFallback = document.getElementById('contact-wa-fallback') as HTMLAnchorElement | null;
+
+  let latestFormattedBody = '';
+
+  window.addEventListener('vertice:prefill-contact', (event: Event) => {
+    const custom = event as CustomEvent<{ source?: string; summary?: string }>;
+    const summary = custom.detail?.summary;
+    if (!summary || !needInput) return;
+
+    needInput.value = summary;
+    prefillBadge?.classList.remove('hidden');
+    needInput.classList.add('border-hazard-green');
+    setTimeout(() => needInput.classList.remove('border-hazard-green'), 1800);
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!companyInput || !nameInput || !channelInput || !needInput) return;
+
+    const empresa = companyInput.value.trim();
+    const nombre = nameInput.value.trim();
+    const contacto = channelInput.value.trim();
+    const necesidad = needInput.value.trim();
+    if (!empresa || !nombre || !contacto || !necesidad) return;
+
+    const subject = `Solicitud de diagnóstico EHS — ${empresa}`;
+    latestFormattedBody = [
+      `Solicitud de Levantamiento / Diagnóstico EHS — Vértice EHS`,
+      ``,
+      `• Empresa / Razón social: ${empresa}`,
+      `• Contacto: ${nombre}`,
+      `• Medio de respuesta: ${contacto}`,
+      ``,
+      `Detalle / Necesidad:`,
+      necesidad,
+    ].join('\n');
+
+    const mailtoUrl = `mailto:ventas@verticeehs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(latestFormattedBody)}`;
+    const waUrl = `https://wa.me/522224596850?text=${encodeURIComponent(latestFormattedBody)}`;
+
+    if (waFallback) waFallback.href = waUrl;
+    fallbackPanel?.classList.remove('hidden');
+
+    window.location.href = mailtoUrl;
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!latestFormattedBody || !copyBtn) return;
+    try {
+      await navigator.clipboard.writeText(latestFormattedBody);
+      copyBtn.textContent = 'Copiado ✓';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copiar resumen';
+      }, 2200);
+    } catch {
+      copyBtn.textContent = 'Selecciona el texto del formulario';
+    }
+  });
+</script>

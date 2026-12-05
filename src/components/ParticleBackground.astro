@@ -1,8 +1,7 @@
 ---
-// ParticleBackground.astro — Vértice EHS Ambient Graphics Contract
-// INTENSIDAD ALTA: 280 partículas tricolor, velocidad aumentada, conexiones visibles.
-// Design Spell: mouse proximity field — partículas se repelen del cursor.
-// Zero external dependencies. GPU-accelerated via canvas 2D.
+// ParticleBackground.astro — Vértice EHS Ambient Graphics Contract (v1.1)
+// 90 partículas tricolor serenas, conexiones sutiles, atenuado sobre el Hero.
+// Respeta prefers-reduced-motion y pausa cuando la pestaña está oculta.
 ---
 
 <canvas id="particle-canvas" aria-hidden="true"></canvas>
@@ -16,15 +15,29 @@
   if (!ctx) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NUM_PARTICLES    = prefersReduced ? 0 : 280;
-  const CONNECTION_RADIUS = 130;
-  const MOUSE_RADIUS      = 90;    // px — radio de influencia del cursor
-  const MOUSE_FORCE       = 0.012; // intensidad de la repulsión
+  const NUM_PARTICLES     = prefersReduced ? 0 : 90;
+  const CONNECTION_RADIUS = 100;
+  const MOUSE_RADIUS      = 70;    // px — radio de influencia del cursor
+  const MOUSE_FORCE       = 0.004; // intensidad suave para no agitar
 
-  // Track mouse
+  // Atenuar partículas mientras el Hero (con video de fondo) está en pantalla
+  const hero = document.getElementById('hero-section');
+  if (hero && 'IntersectionObserver' in window) {
+    canvas.style.opacity = '0.22';
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          canvas.style.opacity = entry.isIntersecting ? '0.22' : '1';
+        }
+      },
+      { threshold: 0.25 }
+    );
+    heroObserver.observe(hero);
+  }
+
   let mouse = { x: -9999, y: -9999 };
   window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  window.addEventListener('mouseleave', ()  => { mouse.x = -9999;    mouse.y = -9999; });
+  window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
 
   function resizeCanvas() {
     canvas.width  = window.innerWidth;
@@ -43,43 +56,39 @@
     constructor() {
       this.x      = Math.random() * canvas.width;
       this.y      = Math.random() * canvas.height;
-      // ±0.70 px/frame — 3.9x más rápido que el original (±0.18)
-      this.baseVx = (Math.random() - 0.5) * 1.4;
-      this.baseVy = (Math.random() - 0.5) * 1.4;
+      // ±0.25 px/frame — movimiento sereno y legible
+      this.baseVx = (Math.random() - 0.5) * 0.5;
+      this.baseVy = (Math.random() - 0.5) * 0.5;
       this.vx     = this.baseVx;
       this.vy     = this.baseVy;
-      this.radius = Math.random() * 1.8 + 0.8; // 0.8 – 2.6 px
+      this.radius = Math.random() * 1.4 + 0.8; // 0.8 – 2.2 px
 
-      // Tricolor: opacidad 0.55 (era 0.30)
       const palette = [
-        'rgba(46,  158, 60,  0.55)',  // Hazard Green
-        'rgba(26,  92,  230, 0.45)',  // Logo Blue
-        'rgba(248, 250, 252, 0.35)',  // Sovereign White
+        'rgba(46,  158, 60,  0.35)',  // Hazard Green
+        'rgba(26,  92,  230, 0.30)',  // Logo Blue
+        'rgba(248, 250, 252, 0.25)',  // Sovereign White
       ];
       this.color = palette[Math.floor(Math.random() * palette.length)];
     }
 
     update() {
-      // Design Spell: mouse repulsion
       const dx   = this.x - mouse.x;
       const dy   = this.y - mouse.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
       if (dist < MOUSE_RADIUS && dist > 0) {
         const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
-        this.vx += (dx / dist) * force * MOUSE_FORCE * 60;
-        this.vy += (dy / dist) * force * MOUSE_FORCE * 60;
+        this.vx += (dx / dist) * force * MOUSE_FORCE * 45;
+        this.vy += (dy / dist) * force * MOUSE_FORCE * 45;
       }
 
-      // Spring-damping back to base velocity
       this.vx += (this.baseVx - this.vx) * 0.04;
       this.vy += (this.baseVy - this.vy) * 0.04;
 
       this.x += this.vx;
       this.y += this.vy;
 
-      // Bounce + clamp
       if (this.x < 0 || this.x > canvas.width)  this.vx = -this.vx;
-      if (this.y < 0 || this.y > canvas.height)  this.vy = -this.vy;
+      if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
       this.x = Math.max(0, Math.min(canvas.width,  this.x));
       this.y = Math.max(0, Math.min(canvas.height, this.y));
     }
@@ -98,7 +107,7 @@
     for (let i = 0; i < NUM_PARTICLES; i++) particles.push(new Particle());
   }
 
-  let raf: number;
+  let raf = 0;
   function animateParticles() {
     ctx!.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -106,16 +115,15 @@
       particles[i].update();
       particles[i].draw();
 
-      // Connections — radio 130px, opacidad dinámica hasta 0.10 (era 0.04)
       for (let j = i + 1; j < particles.length; j++) {
         const dx   = particles[i].x - particles[j].x;
         const dy   = particles[i].y - particles[j].y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < CONNECTION_RADIUS) {
-          const alpha = (1 - dist / CONNECTION_RADIUS) * 0.10;
+          const alpha = (1 - dist / CONNECTION_RADIUS) * 0.06;
           ctx!.beginPath();
           ctx!.strokeStyle = `rgba(148,163,184,${alpha.toFixed(3)})`;
-          ctx!.lineWidth   = 0.6;
+          ctx!.lineWidth   = 0.5;
           ctx!.moveTo(particles[i].x, particles[i].y);
           ctx!.lineTo(particles[j].x, particles[j].y);
           ctx!.stroke();
@@ -126,11 +134,13 @@
     raf = requestAnimationFrame(animateParticles);
   }
 
-  initParticles();
-  animateParticles();
+  if (NUM_PARTICLES > 0) {
+    initParticles();
+    animateParticles();
+  }
 
-  // Pause when tab is hidden
   document.addEventListener('visibilitychange', () => {
+    if (NUM_PARTICLES === 0) return;
     if (document.hidden) cancelAnimationFrame(raf);
     else animateParticles();
   });
@@ -145,5 +155,6 @@
     pointer-events: none;
     width: 100vw;
     height: 100vh;
+    transition: opacity 0.6s ease;
   }
 </style>

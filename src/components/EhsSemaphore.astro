@@ -1,0 +1,325 @@
+---
+import { EHS_QUESTIONS } from '../lib/ehs-semaphore';
+---
+
+<section id="semaforo-ehs" class="py-24 md:py-28 relative bg-deep-void overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl mb-12">
+      <span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.35em] block mb-3">
+        AUTODIAGNÓSTICO NORMATIVO EN 60 SEGUNDOS
+      </span>
+      <h2 class="text-3xl md:text-5xl font-bold font-heading text-sovereign-white leading-tight mb-4">
+        Semáforo de <span class="gradient-title">Inspección EHS</span>
+      </h2>
+      <p class="text-base md:text-lg text-muted-steel leading-relaxed">
+        Evalúa 7 puntos clave de Seguridad, Salud y Medio Ambiente conforme a la normativa mexicana vigente para detectar brechas antes de una inspección.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- 7 Preguntas -->
+      <div class="lg:col-span-7 space-y-4">
+        {EHS_QUESTIONS.map((item, idx) => (
+          <div class="adn-glass-card p-5 md:p-6" data-question-card={item.id}>
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div class="space-y-2 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-black text-hazard-green tracking-[0.2em]">
+                    0{idx + 1}
+                  </span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-muted-steel">
+                    {item.category}
+                  </span>
+                  <span class="text-[10px] font-semibold text-sovereign-white/90 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
+                    {item.norm}
+                  </span>
+                </div>
+                <p class="text-sm md:text-base font-semibold text-sovereign-white leading-snug">
+                  {item.question}
+                </p>
+                {item.serviceLimitNote && (
+                  <p class="text-[11px] text-muted-steel/85 leading-relaxed">
+                    {item.serviceLimitNote}
+                  </p>
+                )}
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0 pt-1" role="group" aria-label={item.category}>
+                <button
+                  type="button"
+                  data-question={item.id}
+                  data-answer="si"
+                  aria-pressed="false"
+                  class="sem-btn px-3.5 py-2 rounded-lg border border-white/10 bg-white/[0.03] text-xs font-bold text-muted-steel hover:border-hazard-green/50 hover:text-sovereign-white transition-colors cursor-pointer"
+                >
+                  Sí
+                </button>
+                <button
+                  type="button"
+                  data-question={item.id}
+                  data-answer="no"
+                  aria-pressed="false"
+                  class="sem-btn px-3.5 py-2 rounded-lg border border-white/10 bg-white/[0.03] text-xs font-bold text-muted-steel hover:border-alert-orange/50 hover:text-sovereign-white transition-colors cursor-pointer"
+                >
+                  No
+                </button>
+                <button
+                  type="button"
+                  data-question={item.id}
+                  data-answer="no_se"
+                  aria-pressed="false"
+                  class="sem-btn px-3.5 py-2 rounded-lg border border-white/10 bg-white/[0.03] text-xs font-bold text-muted-steel hover:border-amber-gold/50 hover:text-sovereign-white transition-colors cursor-pointer"
+                >
+                  No sé
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Panel de Resultado en Vivo -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="adn-glass-card p-7 md:p-8 space-y-6">
+          <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-[0.25em] text-muted-steel block">
+                Diagnóstico preliminar
+              </span>
+              <span id="sem-progress-label" class="text-sm font-bold text-sovereign-white">
+                0 de 7 puntos evaluados
+              </span>
+            </div>
+            <span
+              id="sem-level-badge"
+              class="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-muted-steel"
+            >
+              Pendiente
+            </span>
+          </div>
+
+          <!-- Barra visual de semáforo -->
+          <div class="grid grid-cols-3 gap-2" aria-hidden="true">
+            <div id="sem-light-verde" class="h-2 rounded-full bg-white/10 transition-colors"></div>
+            <div id="sem-light-ambar" class="h-2 rounded-full bg-white/10 transition-colors"></div>
+            <div id="sem-light-rojo" class="h-2 rounded-full bg-white/10 transition-colors"></div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 id="sem-result-title" class="text-xl md:text-2xl font-bold font-heading text-sovereign-white">
+              Responde las 7 preguntas para ver tu semáforo
+            </h3>
+            <p id="sem-result-summary" class="text-sm text-muted-steel leading-relaxed">
+              Al seleccionar Sí, No o No sé en cada punto, identificaremos tus brechas normativas prioritarias en tiempo real.
+            </p>
+          </div>
+
+          <!-- Alerta de Clausura por PIPC -->
+          <div
+            id="sem-closure-alert"
+            class="hidden p-4 rounded-xl border border-alert-orange/35 bg-alert-orange/10 text-xs text-orange-100 leading-relaxed"
+          >
+            <strong class="block text-alert-orange uppercase tracking-wider mb-1">
+              Riesgo de clausura (Protección Civil)
+            </strong>
+            La falta de Programa Interno de Protección Civil (PIPC) vigente o condiciones inseguras graves ante Protección Civil pueden derivar en clausura temporal o suspensión de actividades.
+          </div>
+
+          <!-- Lista automática de brechas -->
+          <div id="sem-gaps-container" class="hidden space-y-2.5">
+            <span class="text-[10px] font-black uppercase tracking-[0.25em] text-muted-steel block">
+              Brechas detectadas por atender
+            </span>
+            <ul id="sem-gaps-list" class="space-y-2 text-xs"></ul>
+          </div>
+
+          <p class="text-[11px] text-muted-steel/80 leading-relaxed pt-2 border-t border-white/10">
+            Cada razón social requiere su propio expediente, CSH y PIPC. En estudios ambientales (NOM-010, NOM-011, NOM-025), Vértice EHS realiza el reconocimiento cualitativo y coordina evaluaciones con laboratorios acreditados ante EMA cuando se requieren.
+          </p>
+
+          <div class="space-y-3">
+            <a
+              id="sem-wa-cta"
+              href="https://wa.me/522224596850?text=Hola%20V%C3%A9rtice%20EHS%2C%20me%20interesa%20agendar%20un%20levantamiento%20t%C3%A9cnico%20EHS."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary w-full text-center text-sm px-6 py-4 font-bold"
+            >
+              Agendar levantamiento técnico para evaluar brechas
+            </a>
+            <button
+              type="button"
+              id="sem-email-cta"
+              class="w-full rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.07] hover:border-hazard-green/40 text-sovereign-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 transition-colors cursor-pointer"
+            >
+              Enviar diagnóstico al formulario (ventas@verticeehs.com)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    EHS_QUESTIONS,
+    evaluateEhsSemaphore,
+    buildSemaphoreWhatsAppUrl,
+    buildSemaphoreSummaryText,
+    type QuestionId,
+    type SemaphoreAnswer,
+    type SemaphoreAnswers,
+  } from '../lib/ehs-semaphore';
+
+  const answers: Partial<SemaphoreAnswers> = {};
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.sem-btn');
+
+  const progressLabel = document.getElementById('sem-progress-label');
+  const levelBadge = document.getElementById('sem-level-badge');
+  const resultTitle = document.getElementById('sem-result-title');
+  const resultSummary = document.getElementById('sem-result-summary');
+  const closureAlert = document.getElementById('sem-closure-alert');
+  const gapsContainer = document.getElementById('sem-gaps-container');
+  const gapsList = document.getElementById('sem-gaps-list');
+  const waCta = document.getElementById('sem-wa-cta') as HTMLAnchorElement | null;
+  const emailCta = document.getElementById('sem-email-cta');
+
+  const lightVerde = document.getElementById('sem-light-verde');
+  const lightAmbar = document.getElementById('sem-light-ambar');
+  const lightRojo = document.getElementById('sem-light-rojo');
+
+  let latestResult = evaluateEhsSemaphore(answers);
+
+  function setButtonStyle(btn: HTMLButtonElement, active: boolean, answer: SemaphoreAnswer) {
+    btn.setAttribute('aria-pressed', String(active));
+    btn.classList.remove(
+      'border-hazard-green', 'bg-hazard-green/15', 'text-hazard-green',
+      'border-alert-orange', 'bg-alert-orange/15', 'text-alert-orange',
+      'border-amber-gold', 'bg-amber-gold/15', 'text-amber-gold',
+      'border-white/10', 'bg-white/[0.03]', 'text-muted-steel'
+    );
+
+    if (!active) {
+      btn.classList.add('border-white/10', 'bg-white/[0.03]', 'text-muted-steel');
+      return;
+    }
+
+    if (answer === 'si') {
+      btn.classList.add('border-hazard-green', 'bg-hazard-green/15', 'text-hazard-green');
+    } else if (answer === 'no') {
+      btn.classList.add('border-alert-orange', 'bg-alert-orange/15', 'text-alert-orange');
+    } else {
+      btn.classList.add('border-amber-gold', 'bg-amber-gold/15', 'text-amber-gold');
+    }
+  }
+
+  function renderSemaphore() {
+    latestResult = evaluateEhsSemaphore(answers);
+    const { answeredCount, level, title, summary, gaps, hasClosureRisk } = latestResult;
+
+    if (progressLabel) {
+      progressLabel.textContent = `${answeredCount} de ${EHS_QUESTIONS.length} puntos evaluados`;
+    }
+
+    if (answeredCount === 0) return;
+
+    lightVerde?.classList.remove('bg-hazard-green', 'bg-white/10');
+    lightAmbar?.classList.remove('bg-amber-gold', 'bg-white/10');
+    lightRojo?.classList.remove('bg-alert-orange', 'bg-white/10');
+
+    lightVerde?.classList.add(level === 'verde' ? 'bg-hazard-green' : 'bg-white/10');
+    lightAmbar?.classList.add(level === 'ambar' ? 'bg-amber-gold' : 'bg-white/10');
+    lightRojo?.classList.add(level === 'rojo' ? 'bg-alert-orange' : 'bg-white/10');
+
+    if (levelBadge) {
+      levelBadge.className = 'text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border';
+      if (level === 'verde') {
+        levelBadge.textContent = 'Verde · Controlado';
+        levelBadge.classList.add('border-hazard-green/40', 'bg-hazard-green/15', 'text-hazard-green');
+      } else if (level === 'ambar') {
+        levelBadge.textContent = 'Ámbar · Exposición';
+        levelBadge.classList.add('border-amber-gold/40', 'bg-amber-gold/15', 'text-amber-gold');
+      } else {
+        levelBadge.textContent = 'Rojo · Crítico';
+        levelBadge.classList.add('border-alert-orange/40', 'bg-alert-orange/15', 'text-alert-orange');
+      }
+    }
+
+    if (resultTitle) resultTitle.textContent = title;
+    if (resultSummary) resultSummary.textContent = summary;
+
+    closureAlert?.classList.toggle('hidden', !hasClosureRisk);
+
+    if (gapsContainer && gapsList) {
+      gapsList.innerHTML = '';
+      if (gaps.length > 0) {
+        gapsContainer.classList.remove('hidden');
+        for (const gap of gaps) {
+          const li = document.createElement('li');
+          li.className = 'p-3 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col gap-1';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-2';
+
+          const cat = document.createElement('span');
+          cat.className = 'font-bold text-sovereign-white';
+          cat.textContent = gap.category;
+
+          const badge = document.createElement('span');
+          badge.className = gap.answer === 'no'
+            ? 'text-[10px] font-black uppercase text-alert-orange'
+            : 'text-[10px] font-black uppercase text-amber-gold';
+          badge.textContent = gap.answer === 'no' ? 'Incumplimiento' : 'Por verificar';
+
+          const norm = document.createElement('span');
+          norm.className = 'text-[11px] text-muted-steel';
+          norm.textContent = gap.norm;
+
+          top.append(cat, badge);
+          li.append(top, norm);
+          gapsList.appendChild(li);
+        }
+      } else {
+        gapsContainer.classList.add('hidden');
+      }
+    }
+
+    if (waCta) {
+      waCta.href = buildSemaphoreWhatsAppUrl(latestResult);
+      waCta.textContent = gaps.length > 0
+        ? `Agendar levantamiento técnico para cerrar estas ${gaps.length} ${gaps.length === 1 ? 'brecha' : 'brechas'}`
+        : 'Agendar revisión preventiva de vigencias';
+    }
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const qId = btn.dataset.question as QuestionId | undefined;
+      const ans = btn.dataset.answer as SemaphoreAnswer | undefined;
+      if (!qId || !ans) return;
+
+      answers[qId] = ans;
+
+      const siblings = document.querySelectorAll<HTMLButtonElement>(`.sem-btn[data-question="${qId}"]`);
+      siblings.forEach((sib) => {
+        const sibAns = sib.dataset.answer as SemaphoreAnswer;
+        setButtonStyle(sib, sib === btn, sibAns);
+      });
+
+      renderSemaphore();
+    });
+  });
+
+  emailCta?.addEventListener('click', () => {
+    window.dispatchEvent(
+      new CustomEvent('vertice:prefill-contact', {
+        detail: {
+          source: 'Semáforo de Inspección EHS',
+          summary: buildSemaphoreSummaryText(latestResult),
+        },
+      })
+    );
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>

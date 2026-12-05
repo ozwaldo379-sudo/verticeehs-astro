@@ -1,91 +1,160 @@
 ---
+import {
+  UMA_2026,
+  MIN_UMAS,
+  MAX_UMAS,
+  MIN_FINE_PER_VIOLATION,
+  MAX_FINE_PER_VIOLATION,
+  SECTORS,
+  calculateStpsRisk,
+  formatMxn,
+  buildCalculatorWhatsAppUrl,
+  type SectorKey,
+} from '../lib/risk-calculator';
+
+const initial = calculateStpsRisk('manufactura', 80);
+const initialWhatsApp = buildCalculatorWhatsAppUrl(initial);
+const sectorList = Object.values(SECTORS);
 ---
 
-<section id="calculadora" class="py-32 bg-charcoal-surface relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-16">
-      <div class="inline-flex items-center justify-center p-3 rounded-xl bg-hazard-green/10 text-hazard-green mb-6">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-      </div>
-      <h2 class="text-4xl font-bold font-heading mb-4 text-sovereign-white">Calculadora de Riesgo por Incumplimiento</h2>
-      <p class="text-xl text-muted-steel max-w-2xl mx-auto">
-        Estime el costo potencial de no cumplir vs. la inversión estratégica en prevención.
+<section id="calculadora" class="py-24 md:py-28 bg-deep-void relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-14">
+      <span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.35em] block mb-3">
+        EXPOSICIÓN ECONÓMICA ANTE INSPECCIÓN
+      </span>
+      <h2 class="text-3xl md:text-5xl font-bold font-heading mb-4 text-sovereign-white">
+        Calculadora de <span class="gradient-title">Riesgo de Multas</span> STPS
+      </h2>
+      <p class="text-base md:text-xl text-muted-steel max-w-3xl mx-auto leading-relaxed">
+        Estima la exposición económica de tu centro de trabajo conforme al <strong class="text-sovereign-white font-semibold">Art. 994 fr. V de la LFT</strong> ({MIN_UMAS.toLocaleString('en-US')} a {MAX_UMAS.toLocaleString('en-US')} UMAs por violación).
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-      <!-- Input Panel -->
-      <div class="adn-glass-card p-8 md:p-10">
-        <div class="space-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto items-stretch">
+      <!-- Input Panel (Estático para evitar saltos al mover controles) -->
+      <div class="lg:col-span-5 adn-glass-card p-7 md:p-9 flex flex-col justify-between">
+        <div class="space-y-8">
           <div>
-            <label class="block text-sm font-bold text-muted-steel uppercase tracking-widest mb-6">Sector de su empresa</label>
-            <div class="flex flex-wrap gap-3" id="industry-selector">
-              <button data-multiplier="2.5" class="industry-pill active px-4 py-2 rounded-full border border-white/10 text-sm font-medium transition-all hover:border-hazard-green">Manufactura</button>
-              <button data-multiplier="3.0" class="industry-pill px-4 py-2 rounded-full border border-white/10 text-sm font-medium transition-all hover:border-hazard-green">Construcción</button>
-              <button data-multiplier="2.0" class="industry-pill px-4 py-2 rounded-full border border-white/10 text-sm font-medium transition-all hover:border-hazard-green">Logística</button>
-              <button data-multiplier="1.2" class="industry-pill px-4 py-2 rounded-full border border-white/10 text-sm font-medium transition-all hover:border-hazard-green">Corporativo</button>
+            <label class="block text-xs font-bold text-muted-steel uppercase tracking-widest mb-4">
+              Sector operativo de tu empresa
+            </label>
+            <div class="grid grid-cols-2 gap-3" id="industry-selector">
+              {sectorList.map((sector) => (
+                <button
+                  type="button"
+                  data-sector={sector.key}
+                  aria-pressed={sector.key === 'manufactura' ? 'true' : 'false'}
+                  class={`industry-pill px-4 py-3 rounded-xl border text-sm font-semibold transition-colors text-left cursor-pointer ${
+                    sector.key === 'manufactura'
+                      ? 'active border-hazard-green bg-hazard-green/10 text-hazard-green'
+                      : 'border-white/10 bg-white/[0.02] text-sovereign-white hover:border-hazard-green/50'
+                  }`}
+                >
+                  {sector.label}
+                </button>
+              ))}
             </div>
           </div>
 
           <div>
-            <div class="flex justify-between mb-6">
-              <label class="text-sm font-bold text-muted-steel uppercase tracking-widest">Número de empleados</label>
-              <span class="text-hazard-green font-bold text-lg" id="employee-count-display">80</span>
+            <div class="flex justify-between items-baseline mb-4">
+              <label for="employee-range" class="text-xs font-bold text-muted-steel uppercase tracking-widest">
+                Plantilla en el centro de trabajo
+              </label>
+              <span class="text-hazard-green font-bold font-heading text-2xl tabular-nums">
+                <span id="employee-count-display">{initial.employees}</span>
+                <span class="text-xs text-muted-steel font-medium ml-1">empleados</span>
+              </span>
             </div>
-            <input 
-              type="range" 
-              min="10" 
-              max="1000" 
-              step="10" 
-              value="80" 
+            <input
+              type="range"
+              min="10"
+              max="1000"
+              step="10"
+              value="80"
               id="employee-range"
               class="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-hazard-green"
             />
-            <div class="flex justify-between mt-4 text-[10px] text-muted-steel font-bold uppercase tracking-widest">
-              <span>10 EMPLEADOS</span>
-              <span>1,000+ EMPLEADOS</span>
+            <div class="flex justify-between mt-3 text-[10px] text-muted-steel font-bold uppercase tracking-widest">
+              <span>10 empleados</span>
+              <span>500</span>
+              <span>1,000+ empleados</span>
             </div>
           </div>
         </div>
+
+        <div class="mt-8 pt-6 border-t border-white/10 space-y-2 text-xs text-muted-steel leading-relaxed">
+          <p>
+            <strong class="text-sovereign-white">Base UMA 2026:</strong> ${UMA_2026.toFixed(2)} MXN ({formatMxn(MIN_FINE_PER_VIOLATION)} a {formatMxn(MAX_FINE_PER_VIOLATION)} por cada norma incumplida).
+          </p>
+          <p>
+            <strong class="text-sovereign-white">Art. 992 LFT:</strong> La sanción es acumulable por cada trabajador afectado cuando concurren varias omisiones.
+          </p>
+        </div>
       </div>
 
-      <!-- Results Panel -->
-      <div class="adn-glass-card p-8 md:p-10 bg-deep-void/40 border-hazard-green/10">
-        <div class="space-y-6">
-          <div class="p-6 rounded-2xl bg-red-500/5 border border-red-500/10">
-            <div class="flex items-center gap-3 mb-2">
-              <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-              <span class="text-xs font-bold text-muted-steel uppercase tracking-wider">Riesgo estimado de multas</span>
+      <!-- Results Panel (Foco #1 de borde animado en la landing) -->
+      <div class="lg:col-span-7 adn-animated-border">
+        <div class="adn-glass-card p-7 md:p-9 h-full flex flex-col justify-between bg-charcoal-surface/95">
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-[10px] font-black uppercase tracking-[0.25em] text-alert-orange bg-alert-orange/10 border border-alert-orange/25 px-3 py-1 rounded-full">
+                Rango legal · Art. 994 fr. V LFT
+              </span>
+              <span class="text-xs font-semibold text-muted-steel">
+                UMA 2026: ${UMA_2026.toFixed(2)} MXN
+              </span>
             </div>
-            <div class="text-3xl md:text-4xl font-bold text-red-500 font-heading">
-              $<span id="total-risk-display">600,000</span> MXN
+
+            <div class="p-6 rounded-2xl bg-alert-orange/[0.06] border border-alert-orange/25">
+              <div class="flex items-center gap-2 mb-2">
+                <svg class="w-5 h-5 text-alert-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+                <span class="text-xs font-bold text-muted-steel uppercase tracking-wider">
+                  Exposición referencial estimada (acumulable · Art. 992 LFT)
+                </span>
+              </div>
+              <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-alert-orange font-heading tabular-nums">
+                <span id="risk-low-display">{formatMxn(initial.estimatedLow)}</span>
+                <span class="text-muted-steel/60 text-xl mx-1">a</span>
+                <span id="risk-high-display">{formatMxn(initial.estimatedHigh)}</span>
+              </div>
+              <p class="text-xs text-muted-steel mt-3 leading-relaxed">
+                Base mínima legal por violación individual: <strong class="text-sovereign-white">{formatMxn(MIN_FINE_PER_VIOLATION)} a {formatMxn(MAX_FINE_PER_VIOLATION)}</strong>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-muted-steel space-y-1.5 leading-relaxed">
+              <p>
+                <strong class="text-sovereign-white">Sin cotizaciones a ciegas:</strong> La inversión de blindaje se determina tras un levantamiento técnico en sitio conforme a tus procesos y plantilla real.
+              </p>
+              <p>
+                <strong class="text-sovereign-white">Separación legal:</strong> Cada razón social requiere su propio expediente, CSH y PIPC.
+              </p>
             </div>
           </div>
 
-          <div class="flex justify-center">
-            <span class="text-xs font-bold text-muted-steel uppercase tracking-[0.3em] opacity-30">VS</span>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-hazard-green/5 border border-hazard-green/10">
-            <div class="flex items-center gap-3 mb-2">
-              <svg class="w-5 h-5 text-hazard-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-              <span class="text-xs font-bold text-muted-steel uppercase tracking-wider">Inversión en prevención</span>
-            </div>
-            <div class="text-3xl md:text-4xl font-bold text-hazard-green font-heading">
-              $<span id="prevention-cost-display">25,000</span> MXN
-            </div>
-          </div>
-
-          <div class="pt-6 border-t border-white/5">
-            <div class="flex justify-between items-center mb-4">
-              <span class="text-xs font-bold text-muted-steel uppercase tracking-wider">ROI de Blindaje</span>
-              <span class="text-hazard-green font-bold" id="roi-percentage">95%</span>
-            </div>
-            <div class="w-full h-3 bg-white/5 rounded-full overflow-hidden">
-              <div id="roi-bar" class="h-full bg-hazard-green transition-all duration-500" style="width: 95%;"></div>
-            </div>
-            <p class="mt-4 text-xs text-muted-steel text-center italic">
-              Invertir en prevención representa solo el <span id="roi-text">5</span>% del costo potencial de sanciones.
+          <div class="mt-7 space-y-3">
+            <a
+              id="calculator-wa-cta"
+              href={initialWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary w-full text-center text-sm md:text-base px-6 py-4 font-bold"
+            >
+              Recibir plan de blindaje para {initial.employees} empleados en {initial.sectorLabel}
+            </a>
+            <button
+              type="button"
+              id="calculator-email-cta"
+              class="w-full rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.07] hover:border-hazard-green/40 text-sovereign-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 transition-colors cursor-pointer"
+            >
+              Enviar solicitud por correo corporativo (ventas@verticeehs.com)
+            </button>
+            <p class="text-[11px] text-muted-steel/75 text-center leading-relaxed pt-1">
+              Estimado referencial basado en UMA 2026; no sustituye un levantamiento técnico en sitio.
             </p>
           </div>
         </div>
@@ -94,55 +163,74 @@
   </div>
 </section>
 
-<style>
-  .industry-pill.active {
-    background: rgba(46, 158, 60, 0.1);
-    border-color: #2E9E3C;
-    color: #2E9E3C;
-  }
-</style>
-
 <script>
-  const range = document.getElementById('employee-range');
+  import {
+    calculateStpsRisk,
+    formatMxn,
+    buildCalculatorWhatsAppUrl,
+    buildCalculatorSummaryText,
+    type SectorKey,
+  } from '../lib/risk-calculator';
+
+  const range = document.getElementById('employee-range') as HTMLInputElement | null;
   const countDisplay = document.getElementById('employee-count-display');
-  const riskDisplay = document.getElementById('total-risk-display');
-  const preventionDisplay = document.getElementById('prevention-cost-display');
-  const roiPercentage = document.getElementById('roi-percentage');
-  const roiBar = document.getElementById('roi-bar');
-  const roiText = document.getElementById('roi-text');
-  const industryButtons = document.querySelectorAll('.industry-pill');
+  const riskLowDisplay = document.getElementById('risk-low-display');
+  const riskHighDisplay = document.getElementById('risk-high-display');
+  const waCta = document.getElementById('calculator-wa-cta') as HTMLAnchorElement | null;
+  const emailCta = document.getElementById('calculator-email-cta');
+  const industryButtons = document.querySelectorAll<HTMLButtonElement>('.industry-pill');
 
-  let currentMultiplier = 2.5;
+  let currentSector: SectorKey = 'manufactura';
+  let latestResult = calculateStpsRisk(currentSector, 80);
 
-  function updateCalculator() {
-    const employees = parseInt(range.value);
-    countDisplay.textContent = employees;
+  function renderCalculator() {
+    const employees = parseInt(range?.value || '80', 10);
+    latestResult = calculateStpsRisk(currentSector, employees);
 
-    const baseRisk = 25000;
-    const totalRisk = Math.round(baseRisk * currentMultiplier * (employees / 10) * 1.2);
-    const implementationCost = Math.round(18000 + (employees * 120) * currentMultiplier * 0.35);
-    
-    const riskRatio = (implementationCost / totalRisk) * 100;
-    const roi = 100 - riskRatio;
-
-    riskDisplay.textContent = totalRisk.toLocaleString('es-MX');
-    preventionDisplay.textContent = implementationCost.toLocaleString('es-MX');
-    roiPercentage.textContent = `${Math.round(roi)}%`;
-    roiBar.style.width = `${roi}%`;
-    roiText.textContent = Math.round(riskRatio);
+    if (countDisplay) countDisplay.textContent = String(latestResult.employees);
+    if (riskLowDisplay) riskLowDisplay.textContent = formatMxn(latestResult.estimatedLow);
+    if (riskHighDisplay) riskHighDisplay.textContent = formatMxn(latestResult.estimatedHigh);
+    if (waCta) {
+      waCta.href = buildCalculatorWhatsAppUrl(latestResult);
+      waCta.textContent = `Recibir plan de blindaje para ${latestResult.employees} empleados en ${latestResult.sectorLabel}`;
+    }
   }
 
-  range.addEventListener('input', updateCalculator);
+  range?.addEventListener('input', renderCalculator);
 
-  industryButtons.forEach(btn => {
+  industryButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      industryButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentMultiplier = parseFloat(btn.dataset.multiplier);
-      updateCalculator();
+      const sector = btn.dataset.sector as SectorKey | undefined;
+      if (!sector) return;
+      currentSector = sector;
+
+      industryButtons.forEach((b) => {
+        const isSelected = b === btn;
+        b.classList.toggle('active', isSelected);
+        b.classList.toggle('border-hazard-green', isSelected);
+        b.classList.toggle('bg-hazard-green/10', isSelected);
+        b.classList.toggle('text-hazard-green', isSelected);
+        b.classList.toggle('border-white/10', !isSelected);
+        b.classList.toggle('bg-white/[0.02]', !isSelected);
+        b.classList.toggle('text-sovereign-white', !isSelected);
+        b.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      renderCalculator();
     });
   });
 
-  // Initial call
-  updateCalculator();
+  emailCta?.addEventListener('click', () => {
+    window.dispatchEvent(
+      new CustomEvent('vertice:prefill-contact', {
+        detail: {
+          source: 'Calculadora de Riesgo STPS',
+          summary: buildCalculatorSummaryText(latestResult),
+        },
+      })
+    );
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  renderCalculator();
 </script>

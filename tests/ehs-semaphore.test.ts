@@ -101,9 +101,9 @@ test('buildSemaphoreWhatsAppUrl y buildSemaphoreSummaryText incluyen nivel, brec
     nom019: 'no_se',
   });
   const url = buildSemaphoreWhatsAppUrl(res);
-  assert.ok(url.startsWith('https://wa.me/522224596850?text='));
+  assert.ok(url.startsWith('https://wa.me/5212213050039?text='));
 
-  const decoded = decodeURIComponent(url.replace('https://wa.me/522224596850?text=', ''));
+  const decoded = decodeURIComponent(url.replace('https://wa.me/5212213050039?text=', ''));
   assert.ok(decoded.toLowerCase().includes('rojo'));
   assert.ok(decoded.includes('2'));
   assert.ok(decoded.includes('NOM-019-STPS-2011'));

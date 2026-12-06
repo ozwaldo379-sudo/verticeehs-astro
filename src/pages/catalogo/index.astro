@@ -1,35 +1,58 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import HeroCatalogo from '../../components/catalogo/HeroCatalogo.astro';
-import StatsCounter from '../../components/catalogo/StatsCounter.astro';
-import ManifestoQuote from '../../components/catalogo/ManifestoQuote.astro';
 import FullCatalog from '../../components/catalogo/FullCatalog.astro';
+
+const waCustomCatalogUrl =
+  'https://wa.me/5212213050039?text=' +
+  encodeURIComponent(
+    'Hola Vértice EHS, requiero apoyo con una NOM, trámite ambiental o estudio a la medida y me gustaría agendar un levantamiento técnico.'
+  );
 ---
 
-<Layout title="Catálogo de Servicios NOMs | Vértice EHS">
+<Layout
+  title="Catálogo de Capacitación STPS y Estudios | Vértice EHS"
+  description="Catálogo oficial de cursos con constancia DC-3, brigadas de Protección Civil y estudios normativos coordinados con laboratorios acreditados ante EMA."
+>
   <div class="bg-deep-void min-h-screen">
     <HeroCatalogo />
-    <StatsCounter />
-    <ManifestoQuote />
     <FullCatalog />
 
-    <!-- Specialized Consultation Banner -->
-    <section class="pb-32 pt-16 relative z-10">
+    <!-- Único foco .adn-animated-border en /catalogo -->
+    <section class="pb-24 pt-12 relative z-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-         <div class="adn-animated-border">
-            <div class="bg-charcoal-surface px-10 py-12 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-10">
-              <div class="max-w-2xl">
-                <h3 class="text-2xl md:text-3xl font-bold font-heading text-sovereign-white mb-4">¿Requiere una NOM fuera de este catálogo?</h3>
-                <p class="text-muted-steel text-lg font-medium">Contamos con una red de especialistas certificados para cualquier requerimiento técnico de la STPS o SEMARNAT.</p>
-              </div>
-              <a href="https://wa.me/522224596850" target="_blank" class="btn-primary px-10 py-5 text-lg font-black whitespace-nowrap group">
-                <span class="flex items-center gap-2">
-                  Consultar Especialista
-                  <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                </span>
+        <div class="adn-animated-border">
+          <div class="bg-charcoal-surface px-7 py-10 md:px-12 md:py-12 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="max-w-2xl space-y-3">
+              <span class="text-[10px] font-black uppercase tracking-[0.3em] text-hazard-green block">
+                ALCANCE A LA MEDIDA · CERO COTIZACIONES A CIEGAS
+              </span>
+              <h2 class="text-2xl md:text-3xl font-bold font-heading text-sovereign-white">
+                ¿Requiere una NOM, trámite ambiental o estudio fuera de este catálogo?
+              </h2>
+              <p class="text-muted-steel text-sm md:text-base leading-relaxed">
+                También integramos trámites ante SEMARNAT / PROFEPA (<strong class="text-sovereign-white">COA</strong>, residuos <strong class="text-sovereign-white">LGPGIR / RME</strong>), Sistemas <strong class="text-sovereign-white">ISO 14001 / 45001</strong> y PIPC. Definimos el alcance mediante levantamiento técnico en sitio; cada razón social requiere su propio expediente, CSH y PIPC.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-3 lg:shrink-0 lg:w-80">
+              <a
+                href={waCustomCatalogUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary w-full sm:w-auto px-7 py-3.5 text-sm font-bold text-center whitespace-normal leading-snug"
+              >
+                Solicitar Levantamiento por WhatsApp
+              </a>
+              <a
+                href="/#contacto"
+                class="text-center rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.07] hover:border-hazard-green/40 text-sovereign-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 transition-colors whitespace-normal"
+              >
+                Ir al formulario
               </a>
             </div>
-         </div>
+          </div>
+        </div>
       </div>
     </section>
   </div>

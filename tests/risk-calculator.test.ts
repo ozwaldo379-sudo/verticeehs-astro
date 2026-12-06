@@ -63,9 +63,9 @@ test('formatMxn formatea importes en pesos mexicanos sin decimales', () => {
 test('buildCalculatorWhatsAppUrl y buildCalculatorSummaryText incluyen datos y marco LFT', () => {
   const res = calculateStpsRisk('manufactura', 80);
   const url = buildCalculatorWhatsAppUrl(res);
-  assert.ok(url.startsWith('https://wa.me/522224596850?text='));
+  assert.ok(url.startsWith('https://wa.me/5212213050039?text='));
 
-  const decoded = decodeURIComponent(url.replace('https://wa.me/522224596850?text=', ''));
+  const decoded = decodeURIComponent(url.replace('https://wa.me/5212213050039?text=', ''));
   assert.ok(decoded.includes('Manufactura'));
   assert.ok(decoded.includes('80'));
   assert.ok(decoded.includes('MXN'));

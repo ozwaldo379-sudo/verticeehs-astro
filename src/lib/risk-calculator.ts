@@ -3,7 +3,8 @@ export const MIN_UMAS = 250;
 export const MAX_UMAS = 5000;
 export const MIN_FINE_PER_VIOLATION = Math.round(MIN_UMAS * UMA_2026);
 export const MAX_FINE_PER_VIOLATION = Math.round(MAX_UMAS * UMA_2026);
-export const WHATSAPP_NUMBER = '522224596850';
+export const WHATSAPP_NUMBER = '5212213050039';
+export const WHATSAPP_BUSINESS_URL = 'https://wa.me/5212213050039';
 
 export type SectorKey = 'manufactura' | 'construccion' | 'logistica' | 'corporativo';
 
@@ -79,5 +80,5 @@ export function buildCalculatorSummaryText(result: RiskCalculationResult): strin
 
 export function buildCalculatorWhatsAppUrl(result: RiskCalculationResult): string {
   const text = `Hola Vértice EHS, calculé la exposición de mi centro de trabajo en el sitio:\n• Sector: ${result.sectorLabel}\n• Plantilla: ${result.employees} empleados\n• Exposición referencial (Art. 994 fr. V / Art. 992 LFT): ${formatMxn(result.estimatedLow)} a ${formatMxn(result.estimatedHigh)}\nMe interesa agendar un levantamiento técnico para recibir un plan de blindaje.`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  return `${WHATSAPP_BUSINESS_URL}?text=${encodeURIComponent(text)}`;
 }

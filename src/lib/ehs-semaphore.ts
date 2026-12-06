@@ -3,7 +3,8 @@ export type QuestionId = 'nom030' | 'nom019' | 'pipc' | 'dc3' | 'salud' | 'resid
 export type SemaphoreLevel = 'verde' | 'ambar' | 'rojo';
 export type SemaphoreAnswers = Record<QuestionId, SemaphoreAnswer>;
 
-export const WHATSAPP_NUMBER = '522224596850';
+export const WHATSAPP_NUMBER = '5212213050039';
+export const WHATSAPP_BUSINESS_URL = 'https://wa.me/5212213050039';
 
 export interface SemaphoreQuestion {
   id: QuestionId;
@@ -168,5 +169,5 @@ export function buildSemaphoreWhatsAppUrl(result: SemaphoreResult): string {
       ? `Hola Vértice EHS, completé el Semáforo de Inspección EHS:\n• Nivel: ${LEVEL_LABELS[result.level]}\n• Brechas detectadas (${result.gaps.length}): ${normsList}\nQuiero agendar un levantamiento técnico para cerrar estas brechas.`
       : `Hola Vértice EHS, completé el Semáforo de Inspección EHS (Resultado: ${LEVEL_LABELS[result.level]}). Quiero agendar una revisión preventiva de vigencias.`;
 
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  return `${WHATSAPP_BUSINESS_URL}?text=${encodeURIComponent(text)}`;
 }

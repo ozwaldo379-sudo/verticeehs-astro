@@ -1,6 +1,6 @@
 ---
 const waDefault =
-  'https://wa.me/522224596850?text=' +
+  'https://wa.me/5212213050039?text=' +
   encodeURIComponent(
     'Hola Vértice EHS, me interesa agendar un levantamiento técnico para revisar el cumplimiento normativo de mi empresa.'
   );
@@ -34,7 +34,7 @@ const waDefault =
                 rel="noopener noreferrer"
                 class="btn-primary w-full text-center text-sm md:text-base px-6 py-4 font-bold"
               >
-                Escribir por WhatsApp · (222) 459 68 50
+                Escribir por WhatsApp · +52 221 305 0039
               </a>
 
               <a
@@ -43,6 +43,21 @@ const waDefault =
               >
                 Correo directo: ventas@verticeehs.com
               </a>
+            </div>
+
+            <div class="pt-3 space-y-2 text-xs text-muted-steel">
+              <p>
+                <strong class="text-sovereign-white">Otras líneas de atención:</strong>{' '}
+                <a href="tel:+522224596850" class="hover:text-hazard-green transition-colors">+52 222 459 6850</a>
+                {' · '}
+                <a href="tel:+522229314656" class="hover:text-hazard-green transition-colors">+52 222 931 4656</a>
+              </p>
+              <p class="leading-relaxed">
+                <strong class="text-sovereign-white">Correos ejecutivos:</strong>{' '}
+                <a href="mailto:oswaldo.galan@verticeehs.com" class="hover:text-hazard-green transition-colors">oswaldo.galan@verticeehs.com</a>
+                {' · '}
+                <a href="mailto:emanuel.torres@verticeehs.com" class="hover:text-hazard-green transition-colors">emanuel.torres@verticeehs.com</a>
+              </p>
             </div>
 
             <div class="pt-4 border-t border-white/10 text-[11px] text-muted-steel/85 space-y-1.5 leading-relaxed">
@@ -103,7 +118,7 @@ const waDefault =
                     name="contacto"
                     type="text"
                     required
-                    placeholder="nombre@empresa.com / 222 000 0000"
+                    placeholder="nombre@empresa.com / 221 000 0000"
                     class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-sovereign-white placeholder:text-muted-steel/50 outline-none focus:border-hazard-green focus:ring-2 focus:ring-hazard-green/20"
                   />
                 </div>
@@ -217,7 +232,7 @@ const waDefault =
     ].join('\n');
 
     const mailtoUrl = `mailto:ventas@verticeehs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(latestFormattedBody)}`;
-    const waUrl = `https://wa.me/522224596850?text=${encodeURIComponent(latestFormattedBody)}`;
+    const waUrl = `https://wa.me/5212213050039?text=${encodeURIComponent(latestFormattedBody)}`;
 
     if (waFallback) waFallback.href = waUrl;
     fallbackPanel?.classList.remove('hidden');

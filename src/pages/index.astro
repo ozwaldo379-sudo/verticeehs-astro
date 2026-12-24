@@ -9,11 +9,11 @@ import FinalCtaSection from '../components/FinalCtaSection.astro';
 const heroWhatsAppUrl =
   'https://wa.me/5212213050039?text=' +
   encodeURIComponent(
-    'Hola Vértice EHS, me interesa agendar un levantamiento técnico para evaluar el cumplimiento normativo de mi empresa.'
+    'Hola Vértice EHS, quiero solicitar un diagnóstico de cumplimiento para mi planta.'
   );
 ---
 
-<Layout title="Vértice EHS | Blindaje Normativo STPS y Medio Ambiente">
+<Layout title="Vértice EHS | Seguridad, medio ambiente y Protección Civil para la industria">
   <!-- 1. Hero de Conversión Rápida -->
   <section id="hero-section" class="relative min-h-[85vh] flex items-center overflow-hidden">
     <div class="absolute inset-0 z-0">
@@ -35,31 +35,29 @@ const heroWhatsAppUrl =
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-16 pb-14">
       <div class="max-w-4xl">
         <div class="inline-block mb-7 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[10px] md:text-xs font-bold tracking-[0.2em] text-sovereign-white uppercase">
-          CONSULTORÍA EHS ESPECIALIZADA EN MÉXICO
+          CONSULTORÍA EHS PARA LA INDUSTRIA
         </div>
         <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold font-heading leading-[1.08] mb-7 text-sovereign-white">
-          Blindaje Normativo y Seguridad Industrial <span class="gradient-title block mt-3">sin riesgo de multas</span>
+          Seguridad, medio ambiente y Protección Civil. <span class="gradient-title block mt-3">Evidencia, no papeles.</span>
         </h1>
         <p class="text-lg md:text-2xl text-muted-steel mb-10 max-w-2xl leading-relaxed font-medium">
-          Protegemos la continuidad operativa de tu planta ante inspecciones de STPS, SEMARNAT y Protección Civil con ingeniería aplicada en campo.
+          Diagnosticamos, integramos el expediente y cerramos en planta lo que piden STPS, Protección Civil y las autoridades ambientales.
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 sm:gap-5">
-          <a href="#calculadora" class="btn-primary text-base md:text-lg px-8 py-4 font-bold">
-            Calcular mi Riesgo de Multa
+          <a href={heroWhatsAppUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-base md:text-lg px-8 py-4 font-bold text-center">
+            Solicite su diagnóstico de cumplimiento
           </a>
           <a
-            href={heroWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-8 py-4 border border-white/15 rounded-full text-base md:text-lg font-bold text-sovereign-white hover:bg-white/5 hover:border-hazard-green/40 transition-colors backdrop-blur-sm"
+            href="/refrendo-coa-puebla"
+            class="inline-flex text-center items-center justify-center px-8 py-4 border border-white/15 rounded-full text-base md:text-lg font-bold text-sovereign-white hover:bg-white/5 hover:border-hazard-green/40 transition-colors backdrop-blur-sm"
           >
-            Solicitar Diagnóstico
+            Ver fechas ambientales 2027
           </a>
         </div>
 
         <p class="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-muted-steel/90">
-          Cobertura Puebla, Tlaxcala y Centro de México · STPS / SEMARNAT / Protección Civil
+          Presencial en Puebla y Tlaxcala · A distancia en el resto de México
         </p>
       </div>
     </div>
@@ -68,10 +66,10 @@ const heroWhatsAppUrl =
   <!-- 2. StatsBar -->
   <StatsBar />
 
-  <!-- 3. Calculadora de Riesgo de Multas STPS 2.0 -->
+  <!-- 3. Rango legal de sanciones STPS, en UMA -->
   <ComplianceCalculator />
 
-  <!-- 4. Los 3 Pilares de Blindaje (#pilares) -->
+  <!-- 4. Los 3 pilares (#pilares) -->
   <section id="pilares" class="py-24 md:py-28 relative bg-charcoal-surface/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-14">
@@ -79,10 +77,10 @@ const heroWhatsAppUrl =
           COBERTURA INTEGRAL
         </span>
         <h2 class="text-3xl md:text-5xl font-bold font-heading mb-4">
-          <span class="gradient-title">Los 3 Pilares</span> <span class="text-sovereign-white">de Blindaje Operativo</span>
+          <span class="gradient-title">Los 3 Pilares</span> <span class="text-sovereign-white">de su cumplimiento</span>
         </h2>
         <p class="text-base md:text-xl text-muted-steel max-w-3xl mx-auto">
-          Estructuramos el cumplimiento normativo y técnico de tu centro de trabajo con alcance claro y trazable.
+          Estructuramos el cumplimiento normativo y técnico de su centro de trabajo con alcance claro y trazable.
         </p>
       </div>
 
@@ -118,7 +116,7 @@ const heroWhatsAppUrl =
               Medio Ambiente
             </h3>
             <p class="text-muted-steel mb-6 text-sm md:text-base leading-relaxed flex-grow">
-              Cumplimiento ambiental ante SEMARNAT, PROFEPA y autoridad estatal: COA, MIA, registro de generador, bitácoras y manifiestos de residuos peligrosos (LGPGIR) y de manejo especial (RME).
+              Refrendo estatal en Puebla, Cédula de Operación Anual (COA), Licencia Ambiental Única y residuos peligrosos y de manejo especial. El impacto ambiental y los monitoreos se coordinan con aliados acreditados.
             </p>
             <div class="text-hazard-green text-xs font-black uppercase tracking-widest inline-flex items-center">
               VER SERVICIOS AMBIENTALES
@@ -138,7 +136,7 @@ const heroWhatsAppUrl =
               Sistemas de Gestión
             </h3>
             <p class="text-muted-steel mb-6 text-sm md:text-base leading-relaxed flex-grow">
-              Implementación, diagnóstico de brechas y auditoría interna en ISO 14001 e ISO 45001 para convertir el cumplimiento normativo en control operativo continuo.
+              Diagnóstico de brechas e implementación de ISO 14001 e ISO 45001, con alcance acotado, para convertir el cumplimiento normativo en control operativo continuo.
             </p>
             <div class="text-amber-gold text-xs font-black uppercase tracking-widest inline-flex items-center">
               VER SISTEMAS DE GESTIÓN

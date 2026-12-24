@@ -19,19 +19,19 @@ export const EHS_QUESTIONS: SemaphoreQuestion[] = [
   {
     id: 'nom030',
     category: 'Servicios Preventivos (Seguridad)',
-    question: '¿Cuentas con Diagnóstico y Programa de Seguridad y Salud en el Trabajo vigente?',
+    question: '¿Cuenta con Diagnóstico y Programa de Seguridad y Salud en el Trabajo vigente?',
     norm: 'NOM-030-STPS-2009',
   },
   {
     id: 'nom019',
     category: 'Comisión de Seguridad e Higiene',
-    question: '¿Está constituida tu CSH con actas de recorridos trimestrales al día?',
+    question: '¿Está constituida su CSH con actas de recorridos trimestrales al día?',
     norm: 'NOM-019-STPS-2011',
   },
   {
     id: 'pipc',
     category: 'Protección Civil e Incendios',
-    question: '¿Tienes Programa Interno de Protección Civil (PIPC) vigente, visto bueno y cumplimiento contra incendios?',
+    question: '¿Tiene Programa Interno de Protección Civil (PIPC) vigente, visto bueno y cumplimiento contra incendios?',
     norm: 'PIPC Municipal/Estatal · NOM-002-STPS-2010',
     serviceLimitNote: 'Vértice EHS elabora, integra y coordina el PIPC; las validaciones o firmas de Tercero Acreditado se gestionan por separado según jurisdicción.',
     closureRisk: true,
@@ -39,26 +39,26 @@ export const EHS_QUESTIONS: SemaphoreQuestion[] = [
   {
     id: 'dc3',
     category: 'Capacitación Formal',
-    question: '¿Tu personal cuenta con constancias DC-3 vigentes según los riesgos de su puesto?',
+    question: '¿Su personal cuenta con constancias DC-3 vigentes según los riesgos de su puesto?',
     norm: 'Art. 153-A y 153-T LFT',
   },
   {
     id: 'salud',
     category: 'Salud Ocupacional y Ergonomía/Psicosocial',
-    question: '¿Tienes vigentes evaluaciones o reconocimientos de agentes físicos/químicos y riesgo psicosocial?',
+    question: '¿Tiene vigentes evaluaciones o reconocimientos de agentes físicos/químicos y riesgo psicosocial?',
     norm: 'NOM-010-STPS-2014 · NOM-011-STPS-2001 · NOM-025-STPS-2008 · NOM-035-STPS-2018',
     serviceLimitNote: 'Vértice EHS realiza el reconocimiento cualitativo y coordina las evaluaciones instrumentales con laboratorios acreditados ante EMA cuando se requieren.',
   },
   {
     id: 'residuos',
     category: 'Medio Ambiente · Residuos',
-    question: '¿Cuentas con registro de generador, bitácoras, almacén temporal y manifiestos de Residuos Peligrosos o RME?',
+    question: '¿Cuenta con registro de generador, bitácoras, almacén temporal y manifiestos de Residuos Peligrosos o RME?',
     norm: 'LGPGIR · Normativa Estatal',
   },
   {
     id: 'coa',
     category: 'Reportes Ambientales',
-    question: '¿Presentas en tiempo tu Cédula de Operación Anual (COA) o licencias ambientales aplicables a tu operación?',
+    question: '¿Presenta en tiempo su Cédula de Operación Anual (COA) o licencias ambientales aplicables a su operación?',
     norm: 'COA · SEMARNAT / Autoridad Estatal',
   },
 ];
@@ -107,17 +107,17 @@ export function evaluateEhsSemaphore(answers: Partial<SemaphoreAnswers>): Semaph
 
   let level: SemaphoreLevel = 'verde';
   let title = 'Riesgo Controlado';
-  let summary = 'Tu centro de trabajo reporta base documental vigente en los puntos evaluados. Conviene auditar vigencias periódicas y evidencia por puesto.';
+  let summary = 'Su centro de trabajo reporta base documental vigente en los puntos evaluados. Conviene auditar vigencias periódicas y evidencia por puesto.';
 
   if (hasClosureRisk || gaps.length >= 3) {
     level = 'rojo';
-    title = 'Riesgo Crítico de Multa o Clausura';
+    title = 'Atención prioritaria';
     summary = hasClosureRisk
-      ? 'La ausencia o incertidumbre en tu PIPC y controles contra incendios ante Protección Civil puede derivar en clausura temporal o suspensión de actividades, además de sanciones económicas.'
-      : `Se detectaron ${gaps.length} brechas normativas que exponen la operación a multas acumulables ante inspección STPS o autoridad ambiental.`;
+      ? 'La ausencia o incertidumbre en su PIPC y controles contra incendios ante Protección Civil puede derivar en clausura temporal o suspensión de actividades, además de sanciones económicas.'
+      : `Se detectaron ${gaps.length} brechas normativas que conviene atender antes de una inspección de STPS o de la autoridad ambiental.`;
   } else if (gaps.length >= 1) {
     level = 'ambar';
-    title = 'Exposición a Multas';
+    title = 'Brechas por atender';
     summary = `Se detectaron ${gaps.length} ${gaps.length === 1 ? 'brecha normativa' : 'brechas normativas'} que conviene regularizar mediante levantamiento técnico antes de una visita de inspección.`;
   }
 
@@ -134,8 +134,8 @@ export function evaluateEhsSemaphore(answers: Partial<SemaphoreAnswers>): Semaph
 
 const LEVEL_LABELS: Record<SemaphoreLevel, string> = {
   verde: 'Verde (Riesgo Controlado)',
-  ambar: 'Ámbar (Exposición a Multas)',
-  rojo: 'Rojo (Riesgo Crítico de Multa o Clausura)',
+  ambar: 'Ámbar (Brechas por atender)',
+  rojo: 'Rojo (Atención prioritaria)',
 };
 
 export function buildSemaphoreSummaryText(result: SemaphoreResult): string {

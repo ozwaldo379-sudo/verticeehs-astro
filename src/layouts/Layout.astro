@@ -9,7 +9,7 @@ import {
 } from '../lib/contact';
 
 const headerWaUrl = buildPrimaryWhatsAppUrl(
-  'Hola Vértice EHS, me interesa solicitar un diagnóstico de cumplimiento normativo.'
+  'Hola Vértice EHS, quiero solicitar un diagnóstico de cumplimiento.'
 );
 
 interface Props {
@@ -57,16 +57,22 @@ const { title, description = "Vértice EHS - Consultoría en Normatividad STPS, 
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content="https://www.verticeehs.com/og-image.png" />
 
+    <!-- Medición de visitas sin cookies (Vercel Web Analytics). Solo en páginas públicas;
+         no registra nada hasta que se active en el proyecto de Vercel. -->
+    {import.meta.env.PROD && robots.startsWith('index') && (
+      <script is:inline defer src="/_vercel/insights/script.js"></script>
+    )}
+
     <!-- Preconnect Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Schema.org (LegalService / Organization) para AI Search -->
+    <!-- Schema.org (ProfessionalService) para AI Search -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LegalService",
+        "@type": "ProfessionalService",
         "name": "Vértice EHS",
         "description": "Consultoría normativa STPS y Medio Ambiente para la industria manufacturera en México.",
         "url": "https://www.verticeehs.com",
@@ -101,9 +107,10 @@ const { title, description = "Vértice EHS - Consultoría en Normatividad STPS, 
             </a>
           </div>
           
-          <nav class="hidden md:flex items-center space-x-10">
+          <nav class="hidden md:flex items-center space-x-6 lg:space-x-10">
             <a href="/" class="text-xs font-bold uppercase tracking-[0.2em] text-muted-steel hover:text-hazard-green transition-all">Inicio</a>
-            <a href="/catalogo" class="text-xs font-bold uppercase tracking-[0.2em] text-muted-steel hover:text-hazard-green transition-all">Catálogo NOMs</a>
+            <a href="/catalogo" class="text-xs font-bold uppercase tracking-[0.2em] text-muted-steel hover:text-hazard-green transition-all">Catálogo</a>
+            <a href="/refrendo-coa-puebla" class="text-xs font-bold uppercase tracking-[0.2em] text-muted-steel hover:text-hazard-green transition-all">Refrendo y COA</a>
             <a href="/clientes" class="text-xs font-bold uppercase tracking-[0.2em] text-sovereign-white hover:text-hazard-green transition-all relative group">
               <span class="relative z-10" style="text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">Clientes</span>
               <div class="absolute -inset-2 bg-hazard-green/10 rounded-lg blur-sm opacity-50 group-hover:opacity-100 transition-opacity"></div>
@@ -112,7 +119,7 @@ const { title, description = "Vértice EHS - Consultoría en Normatividad STPS, 
 
           <div class="hidden md:flex items-center gap-4">
             <a href={headerWaUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-[10px] font-black uppercase tracking-widest px-6 py-3">
-              Blindaje Normativo
+              Solicitar diagnóstico
             </a>
           </div>
 
@@ -132,11 +139,12 @@ const { title, description = "Vértice EHS - Consultoría en Normatividad STPS, 
     <nav id="mobile-menu-panel" class="md:hidden fixed top-20 left-4 right-4 z-40 mt-2 adn-glass-card bg-charcoal-surface/95 border border-white/5 rounded-2xl p-6 -translate-y-4 opacity-0 pointer-events-none transition-all duration-300" aria-hidden="true">
       <div class="flex flex-col gap-6">
         <a href="/" class="mobile-menu-link text-sm font-bold uppercase tracking-[0.2em] text-muted-steel hover:text-hazard-green transition-colors">Inicio</a>
-        <a href="/catalogo" class="mobile-menu-link text-sm font-bold uppercase tracking-[0.2em] text-muted-steel hover:text-hazard-green transition-colors">Catálogo NOMs</a>
+        <a href="/catalogo" class="mobile-menu-link text-sm font-bold uppercase tracking-[0.2em] text-muted-steel hover:text-hazard-green transition-colors">Catálogo</a>
+        <a href="/refrendo-coa-puebla" class="mobile-menu-link text-sm font-bold uppercase tracking-[0.2em] text-muted-steel hover:text-hazard-green transition-colors">Refrendo y COA</a>
         <a href="/clientes" class="mobile-menu-link text-sm font-bold uppercase tracking-[0.2em] text-sovereign-white hover:text-hazard-green transition-colors">Clientes</a>
         <div class="h-px bg-white/10"></div>
         <a href={headerWaUrl} target="_blank" rel="noopener noreferrer" class="mobile-menu-link btn-primary text-center text-[10px] font-black uppercase tracking-widest px-6 py-3">
-          Blindaje Normativo
+          Solicitar diagnóstico
         </a>
       </div>
     </nav>
@@ -156,7 +164,7 @@ const { title, description = "Vértice EHS - Consultoría en Normatividad STPS, 
                 <img src="/logo.png" alt="Vértice EHS Logo" class="h-12 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               </div>
               <p class="mt-8 text-xl text-muted-steel leading-relaxed max-w-md">
-                Ingeniería estratégica en cumplimiento normativo y blindaje industrial para el mercado mexicano.
+                Evidencia, no papeles. Seguridad, salud, medio ambiente y Protección Civil para la industria.
               </p>
             </div>
 
@@ -165,6 +173,7 @@ const { title, description = "Vértice EHS - Consultoría en Normatividad STPS, 
               <ul class="space-y-4">
                 <li><a href="/catalogo#seguridad" class="text-sm font-medium text-muted-steel hover:text-sovereign-white transition-colors">Seguridad STPS</a></li>
                 <li><a href="/catalogo#medio-ambiente" class="text-sm font-medium text-muted-steel hover:text-sovereign-white transition-colors">Medio Ambiente</a></li>
+                <li><a href="/refrendo-coa-puebla" class="text-sm font-medium text-muted-steel hover:text-sovereign-white transition-colors">Refrendo y COA</a></li>
                 <li><a href="/catalogo#sistemas" class="text-sm font-medium text-muted-steel hover:text-sovereign-white transition-colors">ISO 45001 / 14001</a></li>
               </ul>
             </div>

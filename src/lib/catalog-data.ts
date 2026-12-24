@@ -1,5 +1,5 @@
-export type CatalogCategoryId = 'todos' | 'noms' | 'higiene' | 'brigadas' | 'estudios';
-export type CatalogItemType = 'curso' | 'estudio';
+export type CatalogCategoryId = 'todos' | 'noms' | 'higiene' | 'brigadas' | 'estudios' | 'ambiental';
+export type CatalogItemType = 'curso' | 'estudio' | 'ambiental';
 
 export const WHATSAPP_NUMBER = '5212213050039';
 export const WHATSAPP_BUSINESS_URL = 'https://wa.me/5212213050039';
@@ -24,6 +24,7 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
   { id: 'higiene', name: 'Higiene y Seguridad' },
   { id: 'brigadas', name: 'Brigadas y Protección Civil' },
   { id: 'estudios', name: 'Estudios y Mediciones' },
+  { id: 'ambiental', name: 'Medio Ambiente' },
 ];
 
 export const CATALOG_ITEMS: CatalogItem[] = [
@@ -224,6 +225,48 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     type: 'estudio',
     category: ['estudios'],
   },
+
+  // Medio ambiente (5)
+  {
+    id: 'Refrendo',
+    title: 'Licencia estatal de emisiones y refrendo · Puebla',
+    duration: 'ENE Y FEB',
+    desc: 'Integración del expediente para fuentes fijas de jurisdicción estatal. El análisis de emisiones lo realiza un laboratorio acreditado que coordinamos.',
+    type: 'ambiental',
+    category: ['ambiental'],
+  },
+  {
+    id: 'COA',
+    title: 'Cédula de Operación Anual (COA) federal',
+    duration: 'MAR A JUN',
+    desc: 'Revisión de si le aplica, integración de la información y presentación ante SEMARNAT del 1 de marzo al 30 de junio.',
+    type: 'ambiental',
+    category: ['ambiental'],
+  },
+  {
+    id: 'LAU',
+    title: 'Licencia Ambiental Única (LAU)',
+    duration: 'POR PLANTA',
+    desc: 'Integración del expediente para fuentes fijas de jurisdicción federal.',
+    type: 'ambiental',
+    category: ['ambiental'],
+  },
+  {
+    id: 'Residuos-Peligrosos',
+    title: 'Residuos peligrosos',
+    duration: 'POR PLANTA',
+    desc: 'Registro como generador, almacén temporal, bitácoras y manifiestos conforme a la LGPGIR.',
+    type: 'ambiental',
+    category: ['ambiental'],
+  },
+  {
+    id: 'RME',
+    title: 'Residuos de manejo especial (RME)',
+    duration: 'POR PLANTA',
+    desc: 'Registro, plan de manejo y evidencia de disposición ante la autoridad estatal.',
+    type: 'ambiental',
+    category: ['ambiental'],
+  },
 ];
 
 function normalizeText(value: string): string {
@@ -248,6 +291,10 @@ export function filterCatalogItems(category: CatalogCategoryId, query: string): 
 }
 
 export function buildCatalogItemWhatsAppUrl(item: CatalogItem): string {
+  if (item.type === 'ambiental') {
+    const ambiental = `Hola Vértice EHS, quiero solicitar un diagnóstico sobre: ${item.title}.`;
+    return `${WHATSAPP_BUSINESS_URL}?text=${encodeURIComponent(ambiental)}`;
+  }
   const prefix =
     item.type === 'estudio'
       ? 'Hola Vértice EHS, me interesa agendar un reconocimiento previo y conocer el alcance del estudio:'

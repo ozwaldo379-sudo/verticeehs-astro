@@ -12,12 +12,19 @@ function getCategoryCount(catId: string): number {
 }
 
 function getAccentBarClass(item: CatalogItem): string {
+  if (item.type === 'ambiental') return 'bg-hazard-green';
   if (item.type === 'estudio') return 'bg-hazard-green';
   if (item.category.includes('brigadas') && !item.category.includes('noms')) return 'bg-amber-gold';
   return 'bg-logo-blue';
 }
 
 function getTypeLabel(item: CatalogItem): { text: string; className: string } {
+  if (item.type === 'ambiental') {
+    return {
+      text: 'Medio ambiente',
+      className: 'text-hazard-green border-hazard-green/30 bg-hazard-green/10',
+    };
+  }
   if (item.type === 'estudio') {
     return {
       text: 'Estudio · Lab. EMA',
@@ -153,8 +160,8 @@ function getTypeLabel(item: CatalogItem): { text: string; className: string } {
 
     <!-- Estado vacío -->
     <div id="catalog-empty" class="hidden adn-glass-card p-10 text-center mt-6">
-      <p class="text-base font-bold text-sovereign-white mb-2">No encontramos cursos o estudios con ese criterio</p>
-      <p class="text-sm text-muted-steel mb-5">Prueba limpiando los filtros o buscando por clave de norma (ej. NOM-019, ruido, alturas).</p>
+      <p class="text-base font-bold text-sovereign-white mb-2">No encontramos servicios con ese criterio</p>
+      <p class="text-sm text-muted-steel mb-5">Pruebe limpiar los filtros o busque por clave de norma (ej. NOM-019, ruido, alturas).</p>
       <button
         type="button"
         id="catalog-reset-btn"
@@ -229,6 +236,7 @@ function getTypeLabel(item: CatalogItem): { text: string; className: string } {
     else if (hash === 'brigadas') setActiveTab('brigadas');
     else if (hash === 'seguridad') setActiveTab('noms');
     else if (hash === 'higiene') setActiveTab('higiene');
+    else if (hash === 'medio-ambiente') setActiveTab('ambiental');
   }
 
   tabs.forEach((tab) => {

@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { buildPrimaryWhatsAppUrl } from '../lib/contact';
+
+// Datos leídos el 24-dic-2026 en las fuentes oficiales de abajo. Revisarlos cada enero.
+const FICHA_PUEBLA = 'https://ventanilla.puebla.gob.mx/web/fichaAsunto.do?opcion=0&asas_ide_asu=1800';
+const FUENTE_COA = 'https://www.gob.mx/cms/uploads/attachment/file/703801/1-_Introducci_n.pdf';
+
+const waUrl = buildPrimaryWhatsAppUrl(
+  'Hola Vértice EHS, quiero solicitar un diagnóstico de cumplimiento ambiental. Mi planta está en: '
+);
+
+const evidencia = [
+  { title: 'Plano de distribución', text: 'Maquinaria y equipos, separados por proceso y servicios auxiliares.' },
+  { title: 'Diagrama del proceso', text: 'Con áreas de servicios y administración.' },
+  { title: 'Memoria de cálculo', text: 'Cómo se obtuvieron las emisiones del año.' },
+  { title: 'Análisis de laboratorio acreditado', text: 'Con la acreditación vigente del laboratorio.' },
+  { title: 'Reporte anual de emisiones', text: 'Revise que coincida con la memoria y el análisis.' },
+  { title: 'Cumplimiento de condicionantes', text: 'El acuse de lo que pidió su licencia anterior.' },
+];
+
+const quien = [
+  { who: 'Vértice EHS', what: 'Revisa qué le aplica, detecta la evidencia que falta, integra el expediente y le da seguimiento.' },
+  { who: 'Laboratorio acreditado', what: 'Hace el muestreo y firma el análisis. Nosotros lo coordinamos.' },
+  { who: 'Su empresa', what: 'Entrega la información de la planta. Su representante firma la solicitud.' },
+];
+
+const preguntas = [
+  {
+    q: '¿Cómo sé si mi licencia es estatal o federal?',
+    a: 'Revise qué autoridad la emitió. Son de jurisdicción federal las fuentes fijas de hidrocarburos, generación eléctrica, química, vidrio, automotriz, cemento y cal, metalúrgica, celulosa y papel, asbesto, pinturas y tintas, y tratamiento de residuos peligrosos.',
+  },
+  {
+    q: 'Tengo licencia estatal. ¿También me toca la COA?',
+    a: 'Puede tocarle. Por ejemplo, los grandes generadores de residuos peligrosos presentan cada año su informe por medio de la COA, aunque su licencia de emisiones sea estatal.',
+  },
+  {
+    q: 'Es mi primera licencia estatal. ¿También es en enero y febrero?',
+    a: 'Esos meses aplican a los refrendos y a las licencias a partir de la segunda. Una empresa nueva puede solicitar su primera licencia cuando ya está en operación.',
+  },
+  {
+    q: 'Mi planta está en Tlaxcala. ¿Me aplica la fecha de enero y febrero?',
+    a: 'No. Esa fecha es del estado de Puebla. La COA federal sí tiene el mismo periodo en todo el país.',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<Layout
+  title="Refrendo estatal y COA 2027 en Puebla: fechas y evidencia | Vértice EHS"
+  description="En Puebla, los refrendos de la licencia estatal de emisiones se solicitan en enero y febrero. La COA federal, del 1 de marzo al 30 de junio. Revise qué evidencia necesita."
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+
+  <section class="pt-20 pb-16 md:pt-28 md:pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.35em] block mb-5">
+          CALENDARIO AMBIENTAL 2027 · PUEBLA
+        </span>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold font-heading leading-[1.08] mb-6 text-sovereign-white">
+          ¿Su licencia es estatal o federal? <span class="gradient-title block mt-2">La fecha cambia.</span>
+        </h1>
+        <p class="text-lg md:text-xl text-muted-steel max-w-2xl leading-relaxed mb-9">
+          Si su planta emite gases, humos, polvos u olores, revise qué trámite le toca y qué evidencia necesita antes de que abra la ventana.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-base px-8 py-4 font-bold text-center">
+            Solicite su diagnóstico de cumplimiento
+          </a>
+          <a href="#evidencia" class="inline-flex items-center justify-center px-8 py-4 border border-white/15 rounded-full text-base font-bold text-sovereign-white hover:bg-white/5 hover:border-hazard-green/40 transition-colors">
+            Ver la lista de evidencias
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-24 md:pb-28" aria-label="Fechas 2027">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="adn-glass-card relative overflow-hidden p-8 md:p-10">
+        <div class="absolute top-0 left-0 w-full h-1 bg-hazard-green"></div>
+        <p class="text-sm font-semibold text-muted-steel mb-3">Licencia estatal · Puebla</p>
+        <p class="text-3xl md:text-5xl font-extrabold font-heading text-hazard-green mb-6">Enero y febrero</p>
+        <ul class="space-y-3 text-base text-muted-steel leading-relaxed">
+          <li>Se solicitan los <strong class="text-sovereign-white">refrendos</strong> y las licencias <strong class="text-sovereign-white">a partir de la segunda</strong>.</li>
+          <li>Cada licencia lleva dos refrendos anuales. Después se emite otra licencia.</li>
+          <li>El trámite se hace en línea, ante la Secretaría de Medio Ambiente estatal (SMADSOT).</li>
+        </ul>
+      </article>
+
+      <article class="adn-glass-card relative overflow-hidden p-8 md:p-10">
+        <div class="absolute top-0 left-0 w-full h-1 bg-logo-blue"></div>
+        <p class="text-sm font-semibold text-muted-steel mb-3">COA federal · SEMARNAT</p>
+        <p class="text-3xl md:text-5xl font-extrabold font-heading text-sovereign-white mb-6">1 mar – 30 jun</p>
+        <ul class="space-y-3 text-base text-muted-steel leading-relaxed">
+          <li>La <strong class="text-sovereign-white">Cédula de Operación Anual</strong> reúne emisiones, descargas y residuos peligrosos del año.</li>
+          <li>Aplica a fuentes fijas federales y a grandes generadores de residuos peligrosos, entre otros.</li>
+          <li>Puede tocarle aunque su licencia de emisiones sea estatal.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="evidencia" class="py-24 md:py-28 bg-charcoal-surface/40 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+      <div class="lg:col-span-4">
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-sovereign-white leading-tight mb-5">
+          Lo que pide el refrendo estatal
+        </h2>
+        <p class="text-base text-muted-steel leading-relaxed mb-4">
+          Empiece por el análisis de laboratorio: depende de un tercero y de que la planta esté operando.
+        </p>
+        <p class="text-sm text-muted-steel leading-relaxed">
+          Si es persona moral, prepare también acta constitutiva, poder e identificación del representante legal y constancia de situación fiscal.
+        </p>
+      </div>
+      <ul class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
+        {evidencia.map((item) => (
+          <li class="flex gap-4">
+            <svg class="w-6 h-6 shrink-0 text-hazard-green mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke-width="2"></rect><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+            <div>
+              <h3 class="text-lg font-bold font-heading text-sovereign-white mb-1">{item.title}</h3>
+              <p class="text-sm text-muted-steel leading-relaxed">{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold font-heading text-sovereign-white mb-10">Quién hace qué</h2>
+      <dl class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {quien.map((item) => (
+          <div class="adn-glass-card p-7">
+            <dt class="text-xl font-bold font-heading text-sovereign-white mb-3">{item.who}</dt>
+            <dd class="text-base text-muted-steel leading-relaxed">{item.what}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28 bg-charcoal-surface/40">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold font-heading text-sovereign-white mb-8">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        {preguntas.map((item) => (
+          <details class="adn-glass-card p-6 group">
+            <summary class="cursor-pointer text-base md:text-lg font-bold font-heading text-sovereign-white list-none flex justify-between gap-4 items-start">
+              {item.q}
+              <span class="text-hazard-green text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-4 text-base text-muted-steel leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="adn-animated-border">
+        <div class="bg-charcoal-surface rounded-2xl p-8 md:p-12 text-center">
+          <h2 class="text-3xl md:text-4xl font-bold font-heading text-sovereign-white mb-4">
+            Evidencia, no papeles.
+          </h2>
+          <p class="text-base md:text-lg text-muted-steel max-w-2xl mx-auto leading-relaxed mb-8">
+            El diagnóstico le dice qué trámite le toca, qué evidencia ya tiene y qué falta. Dura de 5 a 15 días según el giro y el tamaño de su planta.
+          </p>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-base px-8 py-4 font-bold">
+            Solicite su diagnóstico de cumplimiento
+          </a>
+        </div>
+      </div>
+      <p class="mt-10 text-xs text-muted-steel leading-relaxed text-center">
+        Fuentes consultadas el 24 de diciembre de 2026:
+        <a class="underline hover:text-sovereign-white" href={FICHA_PUEBLA} target="_blank" rel="noopener noreferrer">ficha SMADSOT-80032-T del Gobierno de Puebla</a>
+        y <a class="underline hover:text-sovereign-white" href={FUENTE_COA} target="_blank" rel="noopener noreferrer">presentación de la COA de SEMARNAT</a>.
+        La autoridad puede modificar plazos y requisitos; los confirmamos en cada diagnóstico.
+      </p>
+    </div>
+  </section>
+</Layout>

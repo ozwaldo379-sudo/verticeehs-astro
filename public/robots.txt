@@ -3,3 +3,5 @@ Allow: /
 Disallow: /clientes/cotizaciones/
 Disallow: /clientes/estudios
 Disallow: /api/acceso-estudio
+
+Sitemap: https://www.verticeehs.com/sitemap.xml

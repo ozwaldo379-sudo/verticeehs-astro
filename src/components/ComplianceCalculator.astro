@@ -1,19 +1,16 @@
 ---
 import {
-  UMA_2026,
   MIN_UMAS,
   MAX_UMAS,
-  MIN_FINE_PER_VIOLATION,
-  MAX_FINE_PER_VIOLATION,
+  MIN_POINTS,
+  MAX_POINTS,
   SECTORS,
-  calculateStpsRisk,
-  formatMxn,
+  calculateStpsRange,
+  formatUma,
   buildCalculatorWhatsAppUrl,
-  type SectorKey,
 } from '../lib/risk-calculator';
 
-const initial = calculateStpsRisk('manufactura', 80);
-const initialWhatsApp = buildCalculatorWhatsAppUrl(initial);
+const initial = calculateStpsRange('manufactura', 3);
 const sectorList = Object.values(SECTORS);
 ---
 
@@ -21,24 +18,23 @@ const sectorList = Object.values(SECTORS);
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="text-center mb-14">
       <span class="text-[10px] font-black text-hazard-green uppercase tracking-[0.35em] block mb-3">
-        EXPOSICIÓN ECONÓMICA ANTE INSPECCIÓN
+        LO QUE DICE LA LEY
       </span>
       <h2 class="text-3xl md:text-5xl font-bold font-heading mb-4 text-sovereign-white">
-        Calculadora de <span class="gradient-title">Riesgo de Multas</span> STPS
+        ¿Cuántos puntos no podría <span class="gradient-title">comprobar hoy?</span>
       </h2>
       <p class="text-base md:text-xl text-muted-steel max-w-3xl mx-auto leading-relaxed">
-        Estima la exposición económica de tu centro de trabajo conforme al <strong class="text-sovereign-white font-semibold">Art. 994 fr. V de la LFT</strong> ({MIN_UMAS.toLocaleString('en-US')} a {MAX_UMAS.toLocaleString('en-US')} UMAs por violación).
+        La Ley Federal del Trabajo prevé de {formatUma(MIN_UMAS)} a {formatUma(MAX_UMAS)} por incumplir las normas de seguridad y salud (Art. 994, fr. V). Vea el rango según lo que le falte por comprobar.
       </p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto items-stretch">
-      <!-- Input Panel (Estático para evitar saltos al mover controles) -->
       <div class="lg:col-span-5 adn-glass-card p-7 md:p-9 flex flex-col justify-between">
         <div class="space-y-8">
           <div>
-            <label class="block text-xs font-bold text-muted-steel uppercase tracking-widest mb-4">
-              Sector operativo de tu empresa
-            </label>
+            <p class="block text-xs font-bold text-muted-steel uppercase tracking-widest mb-4">
+              Sector de su empresa
+            </p>
             <div class="grid grid-cols-2 gap-3" id="industry-selector">
               {sectorList.map((sector) => (
                 <button
@@ -58,104 +54,73 @@ const sectorList = Object.values(SECTORS);
           </div>
 
           <div>
-            <div class="flex justify-between items-baseline mb-4">
-              <label for="employee-range" class="text-xs font-bold text-muted-steel uppercase tracking-widest">
-                Plantilla en el centro de trabajo
+            <div class="flex justify-between items-baseline gap-3 mb-4">
+              <label for="points-range" class="text-xs font-bold text-muted-steel uppercase tracking-widest">
+                Puntos sin evidencia
               </label>
-              <span class="text-hazard-green font-bold font-heading text-2xl tabular-nums">
-                <span id="employee-count-display">{initial.employees}</span>
-                <span class="text-xs text-muted-steel font-medium ml-1">empleados</span>
-              </span>
+              <span id="points-display" class="text-hazard-green font-bold font-heading text-2xl tabular-nums">{initial.points}</span>
             </div>
             <input
               type="range"
-              min="10"
-              max="1000"
-              step="10"
-              value="80"
-              id="employee-range"
+              min={MIN_POINTS}
+              max={MAX_POINTS}
+              step="1"
+              value={initial.points}
+              id="points-range"
               class="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-hazard-green"
             />
             <div class="flex justify-between mt-3 text-[10px] text-muted-steel font-bold uppercase tracking-widest">
-              <span>10 empleados</span>
-              <span>500</span>
-              <span>1,000+ empleados</span>
+              <span>1</span>
+              <span>10</span>
             </div>
           </div>
         </div>
 
-        <div class="mt-8 pt-6 border-t border-white/10 space-y-2 text-xs text-muted-steel leading-relaxed">
-          <p>
-            <strong class="text-sovereign-white">Base UMA 2026:</strong> ${UMA_2026.toFixed(2)} MXN ({formatMxn(MIN_FINE_PER_VIOLATION)} a {formatMxn(MAX_FINE_PER_VIOLATION)} por cada norma incumplida).
-          </p>
-          <p>
-            <strong class="text-sovereign-white">Art. 992 LFT:</strong> La sanción es acumulable por cada trabajador afectado cuando concurren varias omisiones.
-          </p>
-        </div>
+        <p class="mt-8 pt-6 border-t border-white/10 text-xs text-muted-steel leading-relaxed">
+          Por ejemplo: recorridos de la comisión de seguridad, constancias DC-3, estudios vigentes o acciones correctivas cerradas.
+        </p>
       </div>
 
-      <!-- Results Panel (Foco #1 de borde animado en la landing) -->
+      <!-- Panel de resultado (foco #1 de borde animado en la landing) -->
       <div class="lg:col-span-7 adn-animated-border">
         <div class="adn-glass-card p-7 md:p-9 h-full flex flex-col justify-between bg-charcoal-surface/95">
           <div class="space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <span class="text-[10px] font-black uppercase tracking-[0.25em] text-alert-orange bg-alert-orange/10 border border-alert-orange/25 px-3 py-1 rounded-full">
-                Rango legal · Art. 994 fr. V LFT
-              </span>
-              <span class="text-xs font-semibold text-muted-steel">
-                UMA 2026: ${UMA_2026.toFixed(2)} MXN
-              </span>
-            </div>
-
             <div class="p-6 rounded-2xl bg-alert-orange/[0.06] border border-alert-orange/25">
-              <div class="flex items-center gap-2 mb-2">
-                <svg class="w-5 h-5 text-alert-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                </svg>
-                <span class="text-xs font-bold text-muted-steel uppercase tracking-wider">
-                  Exposición referencial estimada (acumulable · Art. 992 LFT)
-                </span>
-              </div>
-              <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-alert-orange font-heading tabular-nums">
-                <span id="risk-low-display">{formatMxn(initial.estimatedLow)}</span>
-                <span class="text-muted-steel/60 text-xl mx-1">a</span>
-                <span id="risk-high-display">{formatMxn(initial.estimatedHigh)}</span>
+              <span class="text-xs font-bold text-muted-steel uppercase tracking-wider block mb-2">
+                Rango que prevé la ley
+              </span>
+              <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-alert-orange font-heading tabular-nums" aria-live="polite">
+                <span id="range-low">{formatUma(initial.lowUmas)}</span>
+                <span class="text-muted-steel text-xl mx-1">a</span>
+                <span id="range-high">{formatUma(initial.highUmas)}</span>
               </div>
               <p class="text-xs text-muted-steel mt-3 leading-relaxed">
-                Base mínima legal por violación individual: <strong class="text-sovereign-white">{formatMxn(MIN_FINE_PER_VIOLATION)} a {formatMxn(MAX_FINE_PER_VIOLATION)}</strong>.
+                Cuando hay varias infracciones, cada una se sanciona por separado (Art. 992 LFT).
               </p>
             </div>
 
-            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-muted-steel space-y-1.5 leading-relaxed">
-              <p>
-                <strong class="text-sovereign-white">Sin cotizaciones a ciegas:</strong> La inversión de blindaje se determina tras un levantamiento técnico en sitio conforme a tus procesos y plantilla real.
-              </p>
-              <p>
-                <strong class="text-sovereign-white">Separación legal:</strong> Cada razón social requiere su propio expediente, CSH y PIPC.
-              </p>
-            </div>
+            <p class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-muted-steel leading-relaxed">
+              <strong class="text-sovereign-white">No es un pronóstico.</strong> La autoridad determina cada caso. Lo que usted sí controla es la evidencia, y ahí empieza el diagnóstico.
+            </p>
           </div>
 
           <div class="mt-7 space-y-3">
             <a
               id="calculator-wa-cta"
-              href={initialWhatsApp}
+              href={buildCalculatorWhatsAppUrl(initial)}
               target="_blank"
               rel="noopener noreferrer"
               class="btn-primary w-full text-center text-sm md:text-base px-6 py-4 font-bold"
             >
-              Recibir plan de blindaje para {initial.employees} empleados en {initial.sectorLabel}
+              Solicite su diagnóstico de cumplimiento
             </a>
             <button
               type="button"
               id="calculator-email-cta"
               class="w-full rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.07] hover:border-hazard-green/40 text-sovereign-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 transition-colors cursor-pointer"
             >
-              Enviar solicitud por correo corporativo (ventas@verticeehs.com)
+              Enviar por correo
             </button>
-            <p class="text-[11px] text-muted-steel/75 text-center leading-relaxed pt-1">
-              Estimado referencial basado en UMA 2026; no sustituye un levantamiento técnico en sitio.
-            </p>
           </div>
         </div>
       </div>
@@ -165,38 +130,33 @@ const sectorList = Object.values(SECTORS);
 
 <script>
   import {
-    calculateStpsRisk,
-    formatMxn,
+    calculateStpsRange,
+    formatUma,
     buildCalculatorWhatsAppUrl,
     buildCalculatorSummaryText,
     type SectorKey,
   } from '../lib/risk-calculator';
 
-  const range = document.getElementById('employee-range') as HTMLInputElement | null;
-  const countDisplay = document.getElementById('employee-count-display');
-  const riskLowDisplay = document.getElementById('risk-low-display');
-  const riskHighDisplay = document.getElementById('risk-high-display');
+  const range = document.getElementById('points-range') as HTMLInputElement | null;
+  const pointsDisplay = document.getElementById('points-display');
+  const lowDisplay = document.getElementById('range-low');
+  const highDisplay = document.getElementById('range-high');
   const waCta = document.getElementById('calculator-wa-cta') as HTMLAnchorElement | null;
   const emailCta = document.getElementById('calculator-email-cta');
   const industryButtons = document.querySelectorAll<HTMLButtonElement>('.industry-pill');
 
   let currentSector: SectorKey = 'manufactura';
-  let latestResult = calculateStpsRisk(currentSector, 80);
+  let latestResult = calculateStpsRange(currentSector, 3);
 
-  function renderCalculator() {
-    const employees = parseInt(range?.value || '80', 10);
-    latestResult = calculateStpsRisk(currentSector, employees);
-
-    if (countDisplay) countDisplay.textContent = String(latestResult.employees);
-    if (riskLowDisplay) riskLowDisplay.textContent = formatMxn(latestResult.estimatedLow);
-    if (riskHighDisplay) riskHighDisplay.textContent = formatMxn(latestResult.estimatedHigh);
-    if (waCta) {
-      waCta.href = buildCalculatorWhatsAppUrl(latestResult);
-      waCta.textContent = `Recibir plan de blindaje para ${latestResult.employees} empleados en ${latestResult.sectorLabel}`;
-    }
+  function render() {
+    latestResult = calculateStpsRange(currentSector, parseInt(range?.value || '3', 10));
+    if (pointsDisplay) pointsDisplay.textContent = String(latestResult.points);
+    if (lowDisplay) lowDisplay.textContent = formatUma(latestResult.lowUmas);
+    if (highDisplay) highDisplay.textContent = formatUma(latestResult.highUmas);
+    if (waCta) waCta.href = buildCalculatorWhatsAppUrl(latestResult);
   }
 
-  range?.addEventListener('input', renderCalculator);
+  range?.addEventListener('input', render);
 
   industryButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -216,21 +176,18 @@ const sectorList = Object.values(SECTORS);
         b.setAttribute('aria-pressed', String(isSelected));
       });
 
-      renderCalculator();
+      render();
     });
   });
 
   emailCta?.addEventListener('click', () => {
     window.dispatchEvent(
       new CustomEvent('vertice:prefill-contact', {
-        detail: {
-          source: 'Calculadora de Riesgo STPS',
-          summary: buildCalculatorSummaryText(latestResult),
-        },
+        detail: { source: 'Rango legal STPS', summary: buildCalculatorSummaryText(latestResult) },
       })
     );
     document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  renderCalculator();
+  render();
 </script>

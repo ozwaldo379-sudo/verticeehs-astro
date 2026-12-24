@@ -7,14 +7,15 @@ import {
   buildCatalogItemWhatsAppUrl,
 } from '../src/lib/catalog-data.ts';
 
-test('CATALOG_CATEGORIES tiene 5 filtros y preserva exactamente los 24 servicios originales', () => {
-  assert.equal(CATALOG_CATEGORIES.length, 5);
+test('CATALOG_CATEGORIES tiene 6 filtros, los 24 servicios originales y 5 ambientales', () => {
+  assert.equal(CATALOG_CATEGORIES.length, 6);
   assert.deepEqual(
     CATALOG_CATEGORIES.map((c) => c.id),
-    ['todos', 'noms', 'higiene', 'brigadas', 'estudios']
+    ['todos', 'noms', 'higiene', 'brigadas', 'estudios', 'ambiental']
   );
 
-  assert.equal(CATALOG_ITEMS.length, 24);
+  assert.equal(CATALOG_ITEMS.length, 29);
+  assert.equal(CATALOG_ITEMS.filter((i) => i.type === 'ambiental').length, 5);
   const cursos = CATALOG_ITEMS.filter((i) => i.type === 'curso');
   const estudios = CATALOG_ITEMS.filter((i) => i.type === 'estudio');
   assert.equal(cursos.length, 19);
@@ -22,8 +23,10 @@ test('CATALOG_CATEGORIES tiene 5 filtros y preserva exactamente los 24 servicios
 });
 
 test('filterCatalogItems filtra correctamente por categoría y búsqueda sin distinguir mayúsculas ni acentos', () => {
-  assert.equal(filterCatalogItems('todos', '').length, 24);
+  assert.equal(filterCatalogItems('todos', '').length, 29);
   assert.equal(filterCatalogItems('estudios', '').length, 5);
+  assert.equal(filterCatalogItems('ambiental', '').length, 5);
+  assert.equal(filterCatalogItems('todos', 'refrendo')[0].id, 'Refrendo');
   assert.equal(filterCatalogItems('brigadas', '').length, 6);
 
   const montacargas = filterCatalogItems('todos', 'montacargas');

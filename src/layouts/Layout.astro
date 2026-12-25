@@ -5,12 +5,10 @@ import {
   PRIMARY_PHONE,
   ADDITIONAL_PHONES,
   CORPORATE_EMAILS,
-  buildPrimaryWhatsAppUrl,
+  WHATSAPP_BUSINESS_LINK,
 } from '../lib/contact';
 
-const headerWaUrl = buildPrimaryWhatsAppUrl(
-  'Hola Vértice EHS, quiero solicitar un diagnóstico de cumplimiento.'
-);
+const headerWaUrl = WHATSAPP_BUSINESS_LINK;
 
 interface Props {
   title: string;

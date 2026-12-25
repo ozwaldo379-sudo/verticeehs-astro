@@ -1,9 +1,9 @@
-export const PRIMARY_WHATSAPP_NUMBER = '5212213050039';
-export const PRIMARY_WHATSAPP_BASE = 'https://wa.me/5212213050039';
+export const PRIMARY_WHATSAPP_NUMBER = '5212215260489';
+export const PRIMARY_WHATSAPP_BASE = 'https://wa.me/5212215260489';
 
 export const PRIMARY_PHONE = {
-  display: '+52 221 305 0039',
-  tel: 'tel:+522213050039',
+  display: '+52 221 526 0489',
+  tel: 'tel:+522215260489',
   wa: PRIMARY_WHATSAPP_BASE,
 } as const;
 

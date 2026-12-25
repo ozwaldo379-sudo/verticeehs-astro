@@ -35,8 +35,8 @@ test('textos en UMA, nunca en pesos', () => {
   assert.equal(formatUma(15000), '15,000 UMA');
 
   const url = buildCalculatorWhatsAppUrl(res);
-  assert.ok(url.startsWith('https://wa.me/5212213050039?text='));
-  const decoded = decodeURIComponent(url.replace('https://wa.me/5212213050039?text=', ''));
+  assert.ok(url.startsWith('https://wa.me/5212215260489?text='));
+  const decoded = decodeURIComponent(url.replace('https://wa.me/5212215260489?text=', ''));
   assert.ok(decoded.includes('Manufactura'));
   assert.ok(decoded.includes('3 puntos sin evidencia'));
 

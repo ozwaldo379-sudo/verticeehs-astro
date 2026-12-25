@@ -3,8 +3,8 @@ export type QuestionId = 'nom030' | 'nom019' | 'pipc' | 'dc3' | 'salud' | 'resid
 export type SemaphoreLevel = 'verde' | 'ambar' | 'rojo';
 export type SemaphoreAnswers = Record<QuestionId, SemaphoreAnswer>;
 
-export const WHATSAPP_NUMBER = '5212213050039';
-export const WHATSAPP_BUSINESS_URL = 'https://wa.me/5212213050039';
+export const WHATSAPP_NUMBER = '5212215260489';
+export const WHATSAPP_BUSINESS_URL = 'https://wa.me/5212215260489';
 
 export interface SemaphoreQuestion {
   id: QuestionId;

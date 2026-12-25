@@ -69,10 +69,10 @@ test('normas con años exactos, límites de servicio y cero marcas/correos prohi
   assert.ok(!joined.toLowerCase().includes('gmail'));
 });
 
-test('buildCatalogItemWhatsAppUrl genera enlace al +52 221 305 0039 con título del servicio', () => {
+test('buildCatalogItemWhatsAppUrl genera enlace al +52 221 526 0489 con título del servicio', () => {
   const item = CATALOG_ITEMS[0];
   const url = buildCatalogItemWhatsAppUrl(item);
-  assert.ok(url.startsWith('https://wa.me/5212213050039?text='));
-  const decoded = decodeURIComponent(url.replace('https://wa.me/5212213050039?text=', ''));
+  assert.ok(url.startsWith('https://wa.me/5212215260489?text='));
+  const decoded = decodeURIComponent(url.replace('https://wa.me/5212215260489?text=', ''));
   assert.ok(decoded.includes(item.title));
 });

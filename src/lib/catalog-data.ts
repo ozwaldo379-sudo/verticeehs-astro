@@ -1,8 +1,8 @@
 export type CatalogCategoryId = 'todos' | 'noms' | 'higiene' | 'brigadas' | 'estudios' | 'ambiental';
 export type CatalogItemType = 'curso' | 'estudio' | 'ambiental';
 
-export const WHATSAPP_NUMBER = '5212213050039';
-export const WHATSAPP_BUSINESS_URL = 'https://wa.me/5212213050039';
+export const WHATSAPP_NUMBER = '5212215260489';
+export const WHATSAPP_BUSINESS_URL = 'https://wa.me/5212215260489';
 
 export interface CatalogCategory {
   id: CatalogCategoryId;

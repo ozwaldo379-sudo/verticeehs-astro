@@ -4,8 +4,8 @@ export const MIN_UMAS = 250;
 export const MAX_UMAS = 5000;
 export const MIN_POINTS = 1;
 export const MAX_POINTS = 10;
-export const WHATSAPP_NUMBER = '5212213050039';
-export const WHATSAPP_BUSINESS_URL = 'https://wa.me/5212213050039';
+export const WHATSAPP_NUMBER = '5212215260489';
+export const WHATSAPP_BUSINESS_URL = 'https://wa.me/5212215260489';
 
 export type SectorKey = 'manufactura' | 'construccion' | 'logistica' | 'corporativo';
 
